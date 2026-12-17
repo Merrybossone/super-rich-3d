@@ -350,11 +350,20 @@ if(moving){
   forward * Math.cos(cameraAngle);
 
  if(driving && currentCar){
-  currentCar.car.position.x += moveX * speed;
-  currentCar.car.position.z += moveZ * speed;
-  currentCar.car.rotation.y = Math.atan2(moveX, moveZ) + Math.PI / 2;
 
-  player.position.copy(currentCar.car.position);
+  // Керування автомобілем
+  const car = currentCar.car;
+  const forward = -joyY;
+
+  // Поворот керма
+  car.rotation.y -= joyX * 2.2 * dt;
+
+  // Рух вперед і назад
+  car.position.x += Math.cos(car.rotation.y) * forward * 14 * dt;
+  car.position.z -= Math.sin(car.rotation.y) * forward * 14 * dt;
+
+  player.position.copy(car.position);
+
  }else{
   player.position.x += moveX * speed;
   player.position.z += moveZ * speed;
