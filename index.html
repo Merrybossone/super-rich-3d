@@ -386,7 +386,15 @@ if(nearestDistance < 5){
 
  renderer.render(scene,camera);
 }
-
+// Посадка в автомобіль
+document.getElementById('enterCarBtn').addEventListener('click',()=>{
+ if(currentCar && !driving){
+  driving = true;
+  currentCar.speed = 0;
+  player.visible = false;
+  document.getElementById('enterCarBtn').style.display = 'none';
+ }
+});
 animate();
 const runBtn = document.getElementById('runBtn');
 
