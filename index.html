@@ -387,10 +387,16 @@ if(!driving){
 }else{
  enterBtn.style.display = 'none';
 }
- // Камера слідує за персонажем або автомобілем
-const followAngle = driving && currentCar
- ? currentCar.car.rotation.y
- : cameraAngle;
+ // Камера слідує за персонажем
+const behind = new THREE.Vector3(
+ Math.sin(cameraAngle)*7,
+ 4.5,
+ Math.cos(cameraAngle)*7
+);
+
+const target = player.position.clone().add(behind);
+
+camera.position.lerp(target,0.08);
 
 camera.lookAt(
  player.position.x,
