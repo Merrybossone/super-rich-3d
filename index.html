@@ -336,22 +336,30 @@ if(moving){
  armR.rotation.x = 0;
 }
  if(moving){
-  const forward = -joyY;
-  const side = joyX;
-  const speed = (running ? 13 : 7) * dt;
+ const forward = -joyY;
+ const side = joyX;
 
-  const moveX =
-    side * Math.cos(cameraAngle) -
-    forward * Math.sin(cameraAngle);
+ const speed = (driving ? 14 : (running ? 13 : 7)) * dt;
 
-  const moveZ =
-    -side * Math.sin(cameraAngle) -
-    forward * Math.cos(cameraAngle);
+ const moveX =
+  side * Math.cos(cameraAngle) -
+  forward * Math.sin(cameraAngle);
 
+ const moveZ =
+  -side * Math.sin(cameraAngle) -
+  forward * Math.cos(cameraAngle);
+
+ if(driving && currentCar){
+  currentCar.car.position.x += moveX * speed;
+  currentCar.car.position.z += moveZ * speed;
+  currentCar.car.rotation.y = Math.atan2(moveX, moveZ);
+
+  player.position.copy(currentCar.car.position);
+ }else{
   player.position.x += moveX * speed;
   player.position.z += moveZ * speed;
-
   player.rotation.y = Math.atan2(moveX, moveZ);
+ }
 }
 // Перевірка близькості до автомобіля
 const enterBtn = document.getElementById('enterCarBtn');
