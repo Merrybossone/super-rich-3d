@@ -148,16 +148,33 @@ function part(parent,x,y,z,w,h,d,color){
  return m;
 }
 
-// Ноги
-part(player,-0.18,0.55,0,0.25,0.8,0.3,0x244e8a);
-part(player,0.18,0.55,0,0.25,0.8,0.3,0x244e8a);
+// Рухомі ноги
+const legL = new THREE.Group();
+const legR = new THREE.Group();
 
-// Взуття
-part(player,-0.18,0.12,0.08,0.3,0.18,0.45,0xffffff);
-part(player,0.18,0.12,0.08,0.3,0.18,0.45,0xffffff);
+legL.position.set(-0.18,0.95,0);
+legR.position.set(0.18,0.95,0);
 
-// Тіло
-part(player,0,1.35,0,0.75,0.9,0.4,0xffffff);
+player.add(legL,legR);
+
+part(legL,0,-0.35,0,0.25,0.8,0.3,0x244e8a);
+part(legR,0,-0.35,0,0.25,0.8,0.3,0x244e8a);
+
+part(legL,0,-0.78,0.08,0.3,0.18,0.45,0xffffff);
+part(legR,0,-0.78,0.08,0.3,0.18,0.45,0xffffff);
+
+
+// Рухомі руки
+const armL = new THREE.Group();
+const armR = new THREE.Group();
+
+armL.position.set(-0.45,1.7,0);
+armR.position.set(0.45,1.7,0);
+
+player.add(armL,armR);
+
+part(armL,0,-0.27,0,0.2,0.65,0.22,0xffffff);
+part(armR,0,-0.27,0,0.2,0.65,0.22,0xffffff);
 
 // Голова
 const head=new THREE.Mesh(
@@ -246,7 +263,22 @@ function animate(){
  const dt=Math.min(clock.getDelta(),0.05);
 
  const moving=Math.abs(joyX)+Math.abs(joyY)>0.08;
+// Анімація ходьби та бігу
+if(moving){
+ const animSpeed = running ? 13 : 8;
+ const swing = Math.sin(performance.now()*0.001*animSpeed);
 
+ legL.rotation.x = swing * 0.65;
+ legR.rotation.x = -swing * 0.65;
+
+ armL.rotation.x = -swing * 0.45;
+ armR.rotation.x = swing * 0.45;
+}else{
+ legL.rotation.x = 0;
+ legR.rotation.x = 0;
+ armL.rotation.x = 0;
+ armR.rotation.x = 0;
+}
  if(moving){
   const forward = -joyY;
   const side = joyX;
