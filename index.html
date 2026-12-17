@@ -155,18 +155,17 @@ function visit(){
 
 function move(){
  if(active){
-  x+=dx*0.16;
-  y+=dy*0.16;
+  x += dx * 0.35;
+  y += dy * 0.35;
 
-  x=Math.max(0,Math.min(90,x));
-  y=Math.max(0,Math.min(75,y));
+  x = Math.max(0, Math.min(90, x));
+  y = Math.max(0, Math.min(300, y));
 
-  player.style.left=x+"%";
-  player.style.bottom=y+"px";
+  player.style.left = x + "%";
+  player.style.bottom = y + "px";
  }
- animation=requestAnimationFrame(move);
+ requestAnimationFrame(move);
 }
-
 joystick.addEventListener("pointerdown",e=>{
  active=true;
  joystick.setPointerCapture(e.pointerId);
