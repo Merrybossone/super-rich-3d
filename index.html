@@ -392,10 +392,10 @@ const followAngle = driving && currentCar
  ? currentCar.car.rotation.y
  : cameraAngle;
 
-const behind = new THREE.Vector3(
- Math.sin(followAngle)*7,
- 4.5,
- Math.cos(followAngle)*7
+camera.lookAt(
+ player.position.x,
+ player.position.y+1.3,
+ player.position.z
 );
 
 const target = player.position.clone().add(behind);
@@ -404,7 +404,7 @@ camera.position.lerp(target,0.08);
 
 camera.lookAt(
  player.position.x,
- player.position.y+1.3,
+ player.position.y+2,
  player.position.z
 );
  renderer.render(scene,camera);
