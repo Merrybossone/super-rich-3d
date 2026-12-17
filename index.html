@@ -336,7 +336,7 @@ if(moving){
  armR.rotation.x = 0;
 }
  if(moving){
- const forward = -joyY;
+ const forward = joyY;
  const side = joyX;
 
  const speed = (driving ? 14 : (running ? 13 : 7)) * dt;
