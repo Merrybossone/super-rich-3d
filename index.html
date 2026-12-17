@@ -387,11 +387,15 @@ if(!driving){
 }else{
  enterBtn.style.display = 'none';
 }
- // Камера слідує за персонажем
+ // Камера слідує за персонажем або автомобілем
+const followAngle = driving && currentCar
+ ? currentCar.car.rotation.y
+ : cameraAngle;
+
 const behind = new THREE.Vector3(
- Math.sin(cameraAngle)*7,
- 4.5,
- Math.cos(cameraAngle)*7
+ Math.sin(followAngle)*10,
+ 5.5,
+ Math.cos(followAngle)*10
 );
 
 const target = player.position.clone().add(behind);
@@ -400,21 +404,9 @@ camera.position.lerp(target,0.08);
 
 camera.lookAt(
  player.position.x,
- player.position.y+1.3,
+ player.position.y+1.5,
  player.position.z
 );
-
-const target = player.position.clone().add(behind);
-
-camera.position.lerp(target,0.08);
-
-camera.lookAt(
- player.position.x,
- player.position.y+2,
- player.position.z
-);
- renderer.render(scene,camera);
-}
 // Посадка в автомобіль
 document.getElementById('enterCarBtn').addEventListener('click',()=>{
  if(currentCar && !driving){
