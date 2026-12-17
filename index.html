@@ -413,10 +413,25 @@ renderer.render(scene,camera);
 
 // Посадка в автомобіль
 document.getElementById('enterCarBtn').addEventListener('click',()=>{
+  // Вихід з автомобіля
+document.getElementById('exitCarBtn').addEventListener('click',()=>{
+ if(driving){
+  driving = false;
+  player.visible = true;
+
+  player.position.x = currentCar.car.position.x + 2;
+  player.position.z = currentCar.car.position.z;
+
+  currentCar = null;
+
+  document.getElementById('exitCarBtn').style.display = 'none';
+ }
+});
  if(currentCar && !driving){
   driving = true;
   currentCar.speed = 0;
   player.visible = false;
+  document.getElementById('exitCarBtn').style.display = 'block';
   document.getElementById('enterCarBtn').style.display = 'none';
  }
 });
