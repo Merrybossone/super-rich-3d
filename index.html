@@ -308,7 +308,13 @@ let running = false;
 function animate(){
  requestAnimationFrame(animate);
  const dt=Math.min(clock.getDelta(),0.05);
-
+// Рух автомобілів
+cars.forEach(item=>{
+ item.car.position.x += item.speed * dt;
+ if(item.car.position.x > 75){
+  item.car.position.x = -75;
+ }
+});
  const moving=Math.abs(joyX)+Math.abs(joyY)>0.08;
 // Анімація ходьби та бігу
 if(moving){
