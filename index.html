@@ -305,6 +305,9 @@ joy.addEventListener('pointercancel',stop);
 const clock=new THREE.Clock();
 let angle=0;
 let running = false;
+// Керування автомобілем
+let driving = false;
+let currentCar = null;
 function animate(){
  requestAnimationFrame(animate);
  const dt=Math.min(clock.getDelta(),0.05);
@@ -422,5 +425,20 @@ border:3px solid white;
 z-index:1000;
 touch-action:none;
 ">БІГ</button>
+<button id="enterCarBtn" style="
+position:fixed;
+right:25px;
+bottom:200px;
+width:100px;
+height:65px;
+border-radius:15px;
+background:#16a34a;
+color:white;
+font-size:17px;
+font-weight:bold;
+border:3px solid white;
+z-index:1000;
+display:none;
+">СІСТИ</button>
 </body>
 </html>
