@@ -6,142 +6,269 @@
 <title>SUPER RICH 3D</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:white;font-family:Arial;touch-action:pan-y}
-header{text-align:center;padding:15px;background:#17283d}
-h1{color:#49e5a0;margin:0}
-.stats{display:flex;gap:10px;padding:10px}
-.card{flex:1;background:#26374b;padding:12px;border-radius:12px}
-.card span{display:block;color:#49e5a0;font-size:22px;margin-top:6px}
-#city{height:420px;position:relative;overflow:hidden;background:linear-gradient(#8ed6f0 45%,#71966b 45%)}
-.road{position:absolute;bottom:0;left:35%;width:35%;height:100%;background:#555e6a;transform:skew(-12deg)}
-.building{position:absolute;bottom:65px;left:8%;width:37%;height:115px;background:#e6ad69;border:5px solid #9c6842;text-align:center;padding-top:15px;color:#56351e;font-weight:bold}
-.tower{position:absolute;right:8%;bottom:65px;width:28%;height:155px;background:#8baabe;border:5px solid #536e82}
-#player{position:absolute;left:48%;bottom:20px;font-size:38px;z-index:5;white-space:nowrap}
-.controls{display:grid;grid-template-columns:repeat(3,65px);gap:7px;justify-content:center;margin:15px}
-.controls button{width:65px;height:55px;font-size:25px;padding:0;background:#35ca8a;touch-action:none}
-.controls button:active{background:#16885b}
-.panel{padding:15px;background:#17283d;margin:12px;border-radius:12px}
-.action{width:100%;padding:14px;margin-top:9px;border:0;border-radius:10px;background:#35ca8a;color:#092419;font-weight:bold;font-size:16px}
-.blue{background:#59aaf0}
-p{color:#c3d2e0;font-size:14px}
+body{margin:0;overflow:hidden;background:#87ceeb;font-family:Arial;color:white}
+#game{position:fixed;inset:0}
+#ui{position:fixed;top:0;left:0;width:100%;padding:12px;pointer-events:none}
+.logo{font-size:23px;font-weight:bold;color:#49e5a0;text-shadow:0 2px 5px #000}
+.stats{display:flex;gap:8px;margin-top:8px}
+.card{background:#142333dd;padding:10px 14px;border-radius:12px;font-size:13px}
+.card b{display:block;color:#49e5a0;font-size:19px;margin-top:4px}
+#message{position:fixed;top:115px;left:50%;transform:translateX(-50%);background:#142333dd;padding:10px 15px;border-radius:12px;white-space:nowrap;font-size:13px}
+#joy{position:fixed;bottom:25px;left:22px;width:125px;height:125px;border-radius:50%;background:#ffffff55;border:3px solid #ffffff99;touch-action:none}
+#knob{position:absolute;width:55px;height:55px;left:32px;top:32px;border-radius:50%;background:#35ca8a;border:3px solid white;pointer-events:none}
+#buy{position:fixed;bottom:30px;right:18px;background:#35ca8a;color:#092419;border:0;border-radius:13px;padding:15px;font-weight:bold;font-size:14px}
 </style>
 </head>
 <body>
 
-<header>
-<h1>SUPER RICH 3D</h1>
-<p>Побудуй власну бізнес-імперію!</p>
-</header>
+<div id="game"></div>
 
-<div class="stats">
-<div class="card">💰 Гроші<span id="money">€1 000</span></div>
-<div class="card">📈 Дохід<span id="income">€0/с</span></div>
+<div id="ui">
+ <div class="logo">SUPER RICH 3D</div>
+ <div class="stats">
+  <div class="card">💰 Гроші<b id="money">€1 000</b></div>
+  <div class="card">📈 Дохід<b id="income">€0/с</b></div>
+ </div>
 </div>
 
-<div id="city">
-<div class="road"></div>
-<div class="building" onclick="visit()">🏪<br>МІЙ МАГАЗИН</div>
-<div class="tower"></div>
-<div id="player">👨🏻</div>
-</div>
+<div id="message">Ласкаво просимо до міста!</div>
 
-<div class="controls">
-<div></div><button data-dir="up">⬆️</button><div></div>
-<button data-dir="left">⬅️</button>
-<button data-dir="down">⬇️</button>
-<button data-dir="right">➡️</button>
-</div>
+<div id="joy"><div id="knob"></div></div>
+<button id="buy">🏪 КУПИТИ МАГАЗИН €500</button>
 
-<div class="panel">
-<h3>🏪 Твій перший бізнес</h3>
-<p id="info">Купи магазин за €500. Він приноситиме €2 щосекунди.</p>
-<button class="action" onclick="buy()">КУПИТИ МАГАЗИН — €500</button>
-<button class="action blue" onclick="work()">ПРАЦЮВАТИ +€25</button>
-<p id="message">Керуй персонажем кнопками!</p>
-</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-<script>
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x87ceeb);
+scene.fog = new THREE.Fog(0x87ceeb,35,110);
+
+const camera = new THREE.PerspectiveCamera(65,innerWidth/innerHeight,0.1,200);
+
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+document.getElementById('game').appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x65734c,2));
+
+const sun=new THREE.DirectionalLight(0xffffff,2.2);
+sun.position.set(-20,35,20);
+sun.castShadow=true;
+scene.add(sun);
+
+function box(x,y,z,w,h,d,color){
+ const mesh=new THREE.Mesh(
+  new THREE.BoxGeometry(w,h,d),
+  new THREE.MeshStandardMaterial({color})
+ );
+ mesh.position.set(x,y,z);
+ mesh.castShadow=true;
+ mesh.receiveShadow=true;
+ scene.add(mesh);
+ return mesh;
+}
+
+// Земля
+box(0,-0.3,0,180,0.5,180,0x6d9c59);
+
+// Дороги
+box(0,0,-12,150,0.04,13,0x343b43);
+box(0,0,12,150,0.04,13,0x343b43);
+box(-12,0,0,13,0.04,150,0x343b43);
+box(12,0,0,13,0.04,150,0x343b43);
+
+// Розмітка
+for(let i=-65;i<70;i+=8){
+ box(i,0.04,-12,3,0.02,0.18,0xf5df8b);
+ box(i,0.04,12,3,0.02,0.18,0xf5df8b);
+}
+
+// Будинки
+const colors=[0xd4c4a4,0x9eb7c5,0xc9a18b,0xb7b5a8,0xe0d5bd];
+
+for(let x=-55;x<=55;x+=17){
+ for(let z=-55;z<=55;z+=17){
+  if(Math.abs(x)<20 || Math.abs(z)<20)continue;
+  const h=7+Math.random()*13;
+  const color=colors[Math.floor(Math.random()*colors.length)];
+  box(x,h/2,z,9,h,9,color);
+  for(let wy=2;wy<h-1;wy+=3){
+   for(let wx=-3;wx<=3;wx+=3){
+    box(x+wx,wy,z+4.53,1.1,1.3,0.08,0x75b9d1);
+   }
+  }
+ }
+}
+
+// Перший магазин
+box(-5,2, -3,8,4,7,0xe7b56e);
+box(-5,3.3,0.57,5,0.9,0.12,0x4c3021);
+box(-5,1.2,0.62,2,2.1,0.15,0x79c6d9);
+box(-5,4.2,-3,8,0.4,7,0x9d573c);
+
+// Вивіска
+const sign=box(-5,4.7,0.8,5,0.6,0.2,0x35ca8a);
+
+// Дерева
+function tree(x,z){
+ const trunk=new THREE.Mesh(
+  new THREE.CylinderGeometry(0.25,0.35,2),
+  new THREE.MeshStandardMaterial({color:0x765033})
+ );
+ trunk.position.set(x,1,z);
+ scene.add(trunk);
+ const leaves=new THREE.Mesh(
+  new THREE.SphereGeometry(1.5,10,8),
+  new THREE.MeshStandardMaterial({color:0x287a3b})
+ );
+ leaves.position.set(x,3,z);
+ scene.add(leaves);
+}
+for(let i=0;i<35;i++){
+ const x=(Math.random()-.5)*100;
+ const z=(Math.random()-.5)*100;
+ if(Math.abs(x)>19 || Math.abs(z)>19)tree(x,z);
+}
+
+// Персонаж
+const player=new THREE.Group();
+scene.add(player);
+
+function part(parent,x,y,z,w,h,d,color){
+ const m=new THREE.Mesh(
+  new THREE.BoxGeometry(w,h,d),
+  new THREE.MeshStandardMaterial({color})
+ );
+ m.position.set(x,y,z);
+ m.castShadow=true;
+ parent.add(m);
+ return m;
+}
+
+// Ноги
+part(player,-0.18,0.55,0,0.25,0.8,0.3,0x244e8a);
+part(player,0.18,0.55,0,0.25,0.8,0.3,0x244e8a);
+
+// Взуття
+part(player,-0.18,0.12,0.08,0.3,0.18,0.45,0xffffff);
+part(player,0.18,0.12,0.08,0.3,0.18,0.45,0xffffff);
+
+// Тіло
+part(player,0,1.35,0,0.75,0.9,0.4,0xffffff);
+
+// Голова
+const head=new THREE.Mesh(
+ new THREE.SphereGeometry(0.3,16,16),
+ new THREE.MeshStandardMaterial({color:0xe9b58e})
+);
+head.position.y=2.05;
+player.add(head);
+
+// Волосся
+part(player,0,2.28,-0.03,0.58,0.2,0.55,0x30231c);
+
+player.position.set(0,0,4);
+
+// Камера
+let joyX=0,joyY=0;
 let money=1000;
 let owned=false;
-let x=48;
-let y=20;
-let direction=null;
-const player=document.getElementById("player");
 
-function update(){
- document.getElementById("money").innerText="€"+money.toLocaleString("de-DE");
- document.getElementById("income").innerText=owned?"€2/с":"€0/с";
+const joy=document.getElementById('joy');
+const knob=document.getElementById('knob');
+
+function joystick(e){
+ const r=joy.getBoundingClientRect();
+ let dx=e.clientX-(r.left+r.width/2);
+ let dy=e.clientY-(r.top+r.height/2);
+ const max=35;
+ const len=Math.hypot(dx,dy);
+ if(len>max){dx=dx/len*max;dy=dy/len*max}
+ joyX=dx/max;
+ joyY=dy/max;
+ knob.style.left=(35+dx)+'px';
+ knob.style.top=(35+dy)+'px';
 }
 
-function movePlayer(){
- if(!direction)return;
- if(direction==="up")y+=3;
- if(direction==="down")y-=3;
- if(direction==="left")x-=1;
- if(direction==="right")x+=1;
-
- x=Math.max(0,Math.min(90,x));
- y=Math.max(0,Math.min(340,y));
-
- player.style.left=x+"%";
- player.style.bottom=y+"px";
+function stop(){
+ joyX=0;joyY=0;
+ knob.style.left='32px';
+ knob.style.top='32px';
 }
 
-setInterval(movePlayer,30);
-
-document.querySelectorAll("[data-dir]").forEach(button=>{
- button.addEventListener("pointerdown",e=>{
-  e.preventDefault();
-  direction=button.dataset.dir;
- });
- button.addEventListener("pointerup",e=>{
-  e.preventDefault();
-  direction=null;
- });
- button.addEventListener("pointerleave",()=>direction=null);
- button.addEventListener("pointercancel",()=>direction=null);
+joy.addEventListener('pointerdown',e=>{
+ e.preventDefault();
+ joy.setPointerCapture(e.pointerId);
+ joystick(e);
 });
+joy.addEventListener('pointermove',e=>{
+ if(e.buttons)joystick(e);
+});
+joy.addEventListener('pointerup',stop);
+joy.addEventListener('pointercancel',stop);
 
-function buy(){
- if(owned){
-  message("Магазин уже твій!");
-  return;
+const clock=new THREE.Clock();
+let angle=0;
+
+function animate(){
+ requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),0.05);
+
+ const moving=Math.abs(joyX)+Math.abs(joyY)>0.08;
+
+ if(moving){
+  const forward=-joyY;
+  const side=joyX;
+  const speed=7*dt;
+
+  player.position.x+=side*speed;
+  player.position.z+=forward*speed;
+
+  angle=Math.atan2(side,forward);
+  player.rotation.y=angle;
  }
- if(money<500){
-  message("Недостатньо грошей!");
-  return;
- }
+
+ // Камера слідує за персонажем
+ const behind=new THREE.Vector3(
+  Math.sin(angle)*7,
+  4.5,
+  Math.cos(angle)*7
+ );
+ const target=player.position.clone().add(behind);
+ camera.position.lerp(target,0.08);
+ camera.lookAt(player.position.x,player.position.y+1.3,player.position.z);
+
+ renderer.render(scene,camera);
+}
+
+animate();
+
+document.getElementById('buy').addEventListener('click',()=>{
+ const msg=document.getElementById('message');
+ if(owned){msg.textContent='Магазин уже твій!';return}
+ if(money<500){msg.textContent='Недостатньо грошей!';return}
  money-=500;
  owned=true;
- document.getElementById("info").innerText="Вітаємо! Твій магазин приносить €2 щосекунди.";
- message("🎉 Ти став власником першого бізнесу!");
- update();
-}
-
-function work(){
- money+=25;
- message("💪 Ти заробив €25!");
- update();
-}
-
-function visit(){
- x=24;
- player.style.left=x+"%";
- message("Ти прийшов до свого магазину!");
-}
-
-function message(text){
- document.getElementById("message").innerText=text;
-}
+ document.getElementById('money').textContent='€'+money.toLocaleString('de-DE');
+ document.getElementById('income').textContent='€2/с';
+ msg.textContent='🎉 Вітаємо! Ти власник магазину!';
+});
 
 setInterval(()=>{
  if(owned){
   money+=2;
-  update();
+  document.getElementById('money').textContent='€'+money.toLocaleString('de-DE');
  }
 },1000);
 
-update();
+addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
 </script>
 </body>
 </html>
