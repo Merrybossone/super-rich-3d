@@ -250,15 +250,14 @@ function animate(){
  if(moving){
   const forward = -joyY;
   const side = joyX;
-
   const speed = 7 * dt;
 
   const moveX =
-    side * Math.cos(cameraAngle) +
+    side * Math.cos(cameraAngle) -
     forward * Math.sin(cameraAngle);
 
   const moveZ =
-    side * Math.sin(cameraAngle) -
+    -side * Math.sin(cameraAngle) -
     forward * Math.cos(cameraAngle);
 
   player.position.x += moveX * speed;
