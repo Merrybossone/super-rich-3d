@@ -132,7 +132,44 @@ for(let i=0;i<35;i++){
  const z=(Math.random()-.5)*100;
  if(Math.abs(x)>19 || Math.abs(z)>19)tree(x,z);
 }
+// Автомобілі
+const cars = [];
 
+function createCar(x,z,color,speed){
+
+ const car = new THREE.Group();
+
+ // Кузов
+ part(car,0,0.65,0,2.2,0.65,1.1,color);
+
+ // Верхня частина
+ part(car,0,1.15,0,1.2,0.55,0.9,0x263b50);
+
+ // Вікна
+ part(car,0,1.18,0.46,0.85,0.35,0.04,0x83c9e8);
+
+ // Колеса
+ for(const wx of [-0.7,0.7]){
+  for(const wz of [-0.58,0.58]){
+   const wheel = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.28,0.28,0.18,16),
+    new THREE.MeshStandardMaterial({color:0x171717})
+   );
+   wheel.rotation.x=Math.PI/2;
+   wheel.position.set(wx,0.3,wz);
+   car.add(wheel);
+  }
+ }
+
+ car.position.set(x,0,z);
+ scene.add(car);
+
+ cars.push({car,speed});
+}
+
+createCar(-30,-12,0xff3030,8);
+createCar(10,-12,0x2777ff,6);
+createCar(-15,12,0xffffff,7);
 // Персонаж
 const player=new THREE.Group();
 scene.add(player);
