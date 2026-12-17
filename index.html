@@ -2,29 +2,70 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SUPER RICH 3D GAME </title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>SUPER RICH 3D GAME</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:18px;background:#17283d}
+body{
+ margin:0;background:#101827;color:white;
+ font-family:Arial,sans-serif;overflow-x:hidden;
+ touch-action:pan-y;
+}
+header{text-align:center;padding:15px;background:#17283d}
 h1{margin:0;color:#49e5a0}
-.stats{display:flex;gap:10px;padding:12px}
-.card{flex:1;background:#26374b;padding:15px;border-radius:12px}
-.card span{display:block;color:#49e5a0;font-size:23px;font-weight:bold;margin-top:8px}
-#city{height:330px;position:relative;overflow:hidden;background:linear-gradient(#8ed6f0 45%,#71966b 45%)}
-.road{position:absolute;bottom:0;left:35%;width:35%;height:100%;background:#555e6a;transform:skew(-12deg)}
-.building{position:absolute;bottom:65px;left:8%;width:37%;height:115px;background:#e6ad69;border:5px solid #9c6842;text-align:center;padding-top:15px;color:#56351e;font-weight:bold;cursor:pointer}
-.tower{position:absolute;right:8%;bottom:65px;width:28%;height:155px;background:#8baabe;border:5px solid #536e82}
-#player{position:absolute;bottom:20px;left:48%;font-size:38px;transition:.2s}
+.stats{display:flex;gap:10px;padding:10px}
+.card{flex:1;background:#26374b;padding:12px;border-radius:12px}
+.card span{display:block;color:#49e5a0;font-size:22px;font-weight:bold;margin-top:6px}
+
+#city{
+ height:420px;position:relative;overflow:hidden;
+ background:linear-gradient(#8ed6f0 45%,#71966b 45%);
+}
+.road{
+ position:absolute;bottom:0;left:35%;width:35%;
+ height:100%;background:#555e6a;transform:skew(-12deg);
+}
+.building{
+ position:absolute;bottom:65px;left:8%;width:37%;height:115px;
+ background:#e6ad69;border:5px solid #9c6842;
+ text-align:center;padding-top:15px;color:#56351e;
+ font-weight:bold;border-radius:5px;
+}
+.tower{
+ position:absolute;right:8%;bottom:65px;width:28%;height:155px;
+ background:#8baabe;border:5px solid #536e82;
+}
+#player{
+ position:absolute;bottom:20px;left:48%;
+ font-size:38px;z-index:5;
+ transition:none;
+}
+
+#joystick{
+ position:absolute;bottom:15px;left:15px;
+ width:125px;height:125px;border-radius:50%;
+ background:#ffffff55;border:3px solid #ffffff99;
+ z-index:10;touch-action:none;
+}
+#stick{
+ position:absolute;width:55px;height:55px;
+ border-radius:50%;background:#35ca8a;
+ border:3px solid white;
+ left:32px;top:32px;
+}
 .panel{padding:15px;background:#17283d;margin:12px;border-radius:12px}
-button{width:100%;padding:14px;margin-top:9px;border:0;border-radius:10px;background:#35ca8a;color:#092419;font-weight:bold;font-size:16px}
+button{
+ width:100%;padding:14px;margin-top:9px;border:0;
+ border-radius:10px;background:#35ca8a;
+ color:#092419;font-weight:bold;font-size:16px;
+}
 .blue{background:#59aaf0}
 p{color:#c3d2e0;font-size:14px}
 </style>
 </head>
-<body>
 
+<body>
 <header>
 <h1>SUPER RICH 3D</h1>
 <p>Побудуй власну бізнес-імперію!</p>
@@ -40,6 +81,10 @@ p{color:#c3d2e0;font-size:14px}
 <div class="building" onclick="visit()">🏪<br>МІЙ МАГАЗИН</div>
 <div class="tower"></div>
 <div id="player">👨🏻</div>
+
+<div id="joystick">
+<div id="stick"></div>
+</div>
 </div>
 
 <div class="panel">
@@ -47,7 +92,7 @@ p{color:#c3d2e0;font-size:14px}
 <p id="info">Купи магазин за €500. Він приноситиме €2 щосекунди.</p>
 <button onclick="buy()">КУПИТИ МАГАЗИН — €500</button>
 <button class="blue" onclick="work()">ПРАЦЮВАТИ +€25</button>
-<p id="message">Твоя пригода починається!</p>
+<p id="message">Керуй персонажем за допомогою джойстика!</p>
 </div>
 
 <div class="panel">
@@ -59,43 +104,111 @@ p{color:#c3d2e0;font-size:14px}
 let money=1000;
 let owned=false;
 
+const player=document.getElementById("player");
+const city=document.getElementById("city");
+const joystick=document.getElementById("joystick");
+const stick=document.getElementById("stick");
+
+let x=48;
+let y=20;
+let dx=0;
+let dy=0;
+let active=false;
+let animation;
+
 function update(){
-document.getElementById("money").innerText="€"+money.toLocaleString("de-DE");
-document.getElementById("income").innerText=owned?"€2/с":"€0/с";
+ document.getElementById("money").innerText="€"+money.toLocaleString("de-DE");
+ document.getElementById("income").innerText=owned?"€2/с":"€0/с";
 }
 
 function buy(){
-if(owned){
-document.getElementById("message").innerText="Магазин уже твій!";
-return;
-}
-if(money<500){
-document.getElementById("message").innerText="Недостатньо грошей!";
-return;
-}
-money-=500;
-owned=true;
-document.getElementById("info").innerText="Вітаємо! Твій магазин приносить €2 щосекунди.";
-document.getElementById("message").innerText="🎉 Ти став власником першого бізнесу!";
-update();
+ if(owned){
+  message("Магазин уже твій!");
+  return;
+ }
+ if(money<500){
+  message("Недостатньо грошей!");
+  return;
+ }
+ money-=500;
+ owned=true;
+ document.getElementById("info").innerText="Вітаємо! Твій магазин приносить €2 щосекунди.";
+ message("🎉 Ти став власником першого бізнесу!");
+ update();
 }
 
 function work(){
-money+=25;
-document.getElementById("message").innerText="💪 Ти заробив €25!";
-update();
+ money+=25;
+ message("💪 Ти заробив €25!");
+ update();
+}
+
+function message(text){
+ document.getElementById("message").innerText=text;
 }
 
 function visit(){
-document.getElementById("player").style.left="24%";
-document.getElementById("message").innerText="Ти прийшов до свого магазину!";
+ x=24;
+ player.style.left=x+"%";
+ message("Ти прийшов до свого магазину!");
 }
 
-setInterval(()=>{
-if(owned){
-money+=2;
-update();
+function move(){
+ if(active){
+  x+=dx*0.16;
+  y+=dy*0.16;
+
+  x=Math.max(0,Math.min(90,x));
+  y=Math.max(0,Math.min(75,y));
+
+  player.style.left=x+"%";
+  player.style.bottom=y+"px";
+ }
+ animation=requestAnimationFrame(move);
 }
+
+joystick.addEventListener("pointerdown",e=>{
+ active=true;
+ joystick.setPointerCapture(e.pointerId);
+ moveStick(e);
+});
+
+joystick.addEventListener("pointermove",e=>{
+ if(active) moveStick(e);
+});
+
+function moveStick(e){
+ const r=joystick.getBoundingClientRect();
+ let mx=e.clientX-(r.left+r.width/2);
+ let my=e.clientY-(r.top+r.height/2);
+ const max=35;
+ const len=Math.sqrt(mx*mx+my*my);
+ if(len>max){
+  mx=mx/len*max;
+  my=my/len*max;
+ }
+ stick.style.left=(35+mx)+"px";
+ stick.style.top=(35+my)+"px";
+ dx=mx/max;
+ dy=-my/max;
+}
+
+function stop(){
+ active=false;
+ dx=0;
+ dy=0;
+ stick.style.left="32px";
+ stick.style.top="32px";
+}
+
+joystick.addEventListener("pointerup",stop);
+joystick.addEventListener("pointercancel",stop);
+
+setInterval(()=>{
+ if(owned){
+  money+=2;
+  update();
+ }
 },1000);
 
 update();
