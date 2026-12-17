@@ -387,7 +387,7 @@ if(!driving){
 }else{
  enterBtn.style.display = 'none';
 }
- // Камера слідує за персонажем або автомобілем
+// Камера слідує за персонажем або автомобілем
 const followAngle = driving && currentCar
  ? currentCar.car.rotation.y
  : cameraAngle;
@@ -407,6 +407,10 @@ camera.lookAt(
  player.position.y+1.5,
  player.position.z
 );
+
+renderer.render(scene,camera);
+}
+
 // Посадка в автомобіль
 document.getElementById('enterCarBtn').addEventListener('click',()=>{
  if(currentCar && !driving){
@@ -416,6 +420,8 @@ document.getElementById('enterCarBtn').addEventListener('click',()=>{
   document.getElementById('enterCarBtn').style.display = 'none';
  }
 });
+
+animate();
 animate();
 const runBtn = document.getElementById('runBtn');
 
