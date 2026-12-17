@@ -351,20 +351,21 @@ if(moving){
 
  if(driving && currentCar){
 
-  // Керування автомобілем
   const car = currentCar.car;
   const forward = -joyY;
 
-  // Поворот керма
-  car.rotation.y -= joyX * 2.2 * dt;
+  // Плавне керування
+  const turnPower = 1.8;
+  car.rotation.y -= joyX * turnPower * dt;
 
-  // Рух вперед і назад
-  car.position.x += Math.cos(car.rotation.y) * forward * 14 * dt;
-  car.position.z -= Math.sin(car.rotation.y) * forward * 14 * dt;
+  // Рух автомобіля
+  const carSpeed = 12;
+  car.position.x += Math.cos(car.rotation.y) * forward * carSpeed * dt;
+  car.position.z -= Math.sin(car.rotation.y) * forward * carSpeed * dt;
 
   player.position.copy(car.position);
 
- }else{
+}else{
   player.position.x += moveX * speed;
   player.position.z += moveZ * speed;
   player.rotation.y = Math.atan2(moveX, moveZ);
@@ -398,7 +399,7 @@ if(!driving){
 }
 // Камера слідує за персонажем або автомобілем
 const followAngle = driving && currentCar
- ? currentCar.car.rotation.y
+ ? currentCar.car.rotation.y - Math.PI / 2
  : cameraAngle;
 
 const behind = new THREE.Vector3(
