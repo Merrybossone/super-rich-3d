@@ -255,16 +255,16 @@ function animate(){
   player.position.x+=side*speed;
   player.position.z+=forward*speed;
 
-  angle=Math.atan2(side,forward);
-  player.rotation.y=angle;
+ angle = Math.atan2(side,forward) + cameraAngle;
+player.rotation.y = angle;
  }
 
  // Камера слідує за персонажем
  const behind=new THREE.Vector3(
-  Math.sin(angle)*7,
+  Math.sin(cameraAngle)*7,
   4.5,
-  Math.cos(angle)*7
- );
+  Math.cos(cameraAngle)*7
+);
  const target=player.position.clone().add(behind);
  camera.position.lerp(target,0.08);
  camera.lookAt(player.position.x,player.position.y+1.3,player.position.z);
