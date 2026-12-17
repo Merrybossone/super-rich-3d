@@ -248,7 +248,7 @@ function animate(){
  const moving=Math.abs(joyX)+Math.abs(joyY)>0.08;
 
  if(moving){
-  const forward=-joyY;
+  const forward=joyY;
   const side=joyX;
   const speed=7*dt;
 
