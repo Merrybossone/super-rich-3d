@@ -240,7 +240,7 @@ joy.addEventListener('pointercancel',stop);
 
 const clock=new THREE.Clock();
 let angle=0;
-
+let running = false;
 function animate(){
  requestAnimationFrame(animate);
  const dt=Math.min(clock.getDelta(),0.05);
@@ -250,7 +250,7 @@ function animate(){
  if(moving){
   const forward = -joyY;
   const side = joyX;
-  const speed = 7 * dt;
+  const speed = (running ? 13 : 7) * dt;
 
   const moveX =
     side * Math.cos(cameraAngle) -
@@ -280,7 +280,24 @@ function animate(){
 }
 
 animate();
+const runBtn = document.getElementById('runBtn');
 
+runBtn.addEventListener('pointerdown', e => {
+ e.preventDefault();
+ running = true;
+});
+
+runBtn.addEventListener('pointerup', () => {
+ running = false;
+});
+
+runBtn.addEventListener('pointercancel', () => {
+ running = false;
+});
+
+runBtn.addEventListener('pointerleave', () => {
+ running = false;
+});
 document.getElementById('buy').addEventListener('click',()=>{
  const msg=document.getElementById('message');
  if(owned){msg.textContent='Магазин уже твій!';return}
@@ -305,5 +322,20 @@ addEventListener('resize',()=>{
  renderer.setSize(innerWidth,innerHeight);
 });
 </script>
+<button id="runBtn" style="
+position:fixed;
+right:25px;
+bottom:100px;
+width:85px;
+height:85px;
+border-radius:50%;
+background:#ff9800;
+color:white;
+font-size:18px;
+font-weight:bold;
+border:3px solid white;
+z-index:1000;
+touch-action:none;
+">БІГ</button>
 </body>
 </html>
