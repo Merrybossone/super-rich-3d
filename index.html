@@ -399,7 +399,7 @@ if(!driving){
 }
 // Камера слідує за персонажем або автомобілем
 const followAngle = driving && currentCar
- ? currentCar.car.rotation.y - Math.PI / 2
+ ? currentCar.car.rotation.y + Math.PI / 2
  : cameraAngle;
 
 const behind = new THREE.Vector3(
