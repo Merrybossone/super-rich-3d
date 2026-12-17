@@ -352,7 +352,7 @@ if(moving){
  if(driving && currentCar){
   currentCar.car.position.x += moveX * speed;
   currentCar.car.position.z += moveZ * speed;
-  currentCar.car.rotation.y = Math.atan2(moveX, moveZ);
+  currentCar.car.rotation.y = Math.atan2(moveX, moveZ) + Math.PI / 2;
 
   player.position.copy(currentCar.car.position);
  }else{
