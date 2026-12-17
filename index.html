@@ -363,24 +363,29 @@ if(moving){
 }
 // Перевірка близькості до автомобіля
 const enterBtn = document.getElementById('enterCarBtn');
-let nearestCar = null;
-let nearestDistance = Infinity;
 
-cars.forEach(item => {
- const distance = player.position.distanceTo(item.car.position);
+if(!driving){
+ let nearestCar = null;
+ let nearestDistance = Infinity;
 
- if(distance < nearestDistance){
-  nearestDistance = distance;
-  nearestCar = item;
+ cars.forEach(item => {
+  const distance = player.position.distanceTo(item.car.position);
+
+  if(distance < nearestDistance){
+   nearestDistance = distance;
+   nearestCar = item;
+  }
+ });
+
+ if(nearestDistance < 5){
+  enterBtn.style.display = 'block';
+  currentCar = nearestCar;
+ }else{
+  enterBtn.style.display = 'none';
+  currentCar = null;
  }
-});
-
-if(nearestDistance < 5){
- enterBtn.style.display = 'block';
- currentCar = nearestCar;
 }else{
  enterBtn.style.display = 'none';
- currentCar = null;
 }
  // Камера слідує за персонажем
  const behind=new THREE.Vector3(
