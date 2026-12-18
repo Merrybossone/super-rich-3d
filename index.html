@@ -473,7 +473,28 @@ function createPedestrian(x,z,color){
  );
  rightLeg.position.y=-0.4;
  right.add(rightLeg);
+// Рухомі руки
+const leftArm = new THREE.Group();
+leftArm.position.set(-0.38,1.65,0);
+person.add(leftArm);
 
+const leftArmPart = new THREE.Mesh(
+ new THREE.BoxGeometry(0.16,0.65,0.16),
+ material
+);
+leftArmPart.position.y=-0.3;
+leftArm.add(leftArmPart);
+
+const rightArm = new THREE.Group();
+rightArm.position.set(0.38,1.65,0);
+person.add(rightArm);
+
+const rightArmPart = new THREE.Mesh(
+ new THREE.BoxGeometry(0.16,0.65,0.16),
+ material
+);
+rightArmPart.position.y=-0.3;
+rightArm.add(rightArmPart);
  person.position.set(x,0,z);
  scene.add(person);
 
@@ -482,7 +503,9 @@ function createPedestrian(x,z,color){
   direction:Math.random()*2-1,
   speed:1+Math.random(),
   left,
-  right
+right,
+leftArm,
+rightArm
  });
 }
 
@@ -649,6 +672,8 @@ pedestrians.forEach(p=>{
  const walk = Math.sin(performance.now()*0.006*p.speed);
  p.left.rotation.x = walk*0.5;
  p.right.rotation.x = -walk*0.5;
+p.leftArm.rotation.x = -walk*0.5;
+p.rightArm.rotation.x = walk*0.5;
 });
 // Анімація фонтану
 water.position.y = 0.55 + Math.sin(performance.now()*0.003)*0.04;
