@@ -35,6 +35,19 @@ body{margin:0;overflow:hidden;background:#87ceeb;font-family:Arial;color:white}
 
 <div id="joy"><div id="knob"></div></div>
 <button id="buy">🏪 КУПИТИ МАГАЗИН €500</button>
+<button id="buyCar" style="
+position:fixed;
+bottom:150px;
+right:18px;
+background:#2777ff;
+color:white;
+border:0;
+border-radius:13px;
+padding:15px;
+font-weight:bold;
+font-size:14px;
+z-index:1000;
+">🚗 КУПИТИ АВТО €3000</button>
 <button id="buyGas" style="
 position:fixed;
 bottom:90px;
@@ -806,6 +819,7 @@ renderer.domElement.addEventListener("pointerup", stopCamera);
 renderer.domElement.addEventListener("pointercancel", stopCamera);
 let money=1000;
 let gasOwned = false;
+let carOwned = false;
 let owned=false;
 
 const joy=document.getElementById('joy');
@@ -1164,6 +1178,28 @@ document.getElementById('buyGas').addEventListener('click',()=>{
  document.getElementById('income').textContent='€'+(2*(owned?1:0)+5)+'/с';
 
  msg.textContent='🎉 Вітаємо! Ти власник АЗС!';
+});
+document.getElementById('buyCar').addEventListener('click',()=>{
+ const msg=document.getElementById('message');
+
+ if(carOwned){
+  msg.textContent='Цей автомобіль уже твій!';
+  return;
+ }
+
+ if(money<3000){
+  msg.textContent='Потрібно €3000 для покупки!';
+  return;
+ }
+
+ money-=3000;
+ carOwned=true;
+
+ document.getElementById('money').textContent='€'+money.toLocaleString('de-DE');
+
+ createCar(5,4,0x222222,0);
+
+ msg.textContent='🎉 Вітаємо! Ти купив новий автомобіль!';
 });
 setInterval(()=>{
  let profit = 0;
