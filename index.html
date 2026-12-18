@@ -218,6 +218,46 @@ function createBench(x,z){
 createBench(30,35);
 createBench(40,35);
 createBench(50,35);
+// Фонтан у парку
+
+// Основа
+const fountainBase = new THREE.Mesh(
+ new THREE.CylinderGeometry(3,3,0.5,32),
+ new THREE.MeshStandardMaterial({
+  color:0x888888,
+  roughness:0.7
+ })
+);
+fountainBase.position.set(40,0.25,45);
+scene.add(fountainBase);
+
+// Вода
+const water = new THREE.Mesh(
+ new THREE.CylinderGeometry(2.7,2.7,0.12,32),
+ new THREE.MeshStandardMaterial({
+  color:0x269ed1,
+  metalness:0.5,
+  roughness:0.2
+ })
+);
+water.position.set(40,0.55,45);
+scene.add(water);
+
+// Центральна колона
+const fountainColumn = new THREE.Mesh(
+ new THREE.CylinderGeometry(0.35,0.5,2,16),
+ new THREE.MeshStandardMaterial({color:0xbfc7ce})
+);
+fountainColumn.position.set(40,1.5,45);
+scene.add(fountainColumn);
+
+// Верхня чаша
+const fountainTop = new THREE.Mesh(
+ new THREE.SphereGeometry(0.7,20,12),
+ new THREE.MeshStandardMaterial({color:0x269ed1})
+);
+fountainTop.position.set(40,2.5,45);
+scene.add(fountainTop);
 // Вуличні ліхтарі
 const streetLights = [];
 
