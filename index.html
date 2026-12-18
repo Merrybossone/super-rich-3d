@@ -473,6 +473,18 @@ const hair = new THREE.Mesh(
 
 hair.position.set(0,2.13,-0.03);
 person.add(hair);
+// Довге волосся для жіночих персонажів
+if(isFemale){
+ const longHair = new THREE.Mesh(
+  new THREE.BoxGeometry(0.48,0.65,0.25),
+  new THREE.MeshBasicMaterial({
+   color:hair.material.color
+  })
+ );
+
+ longHair.position.set(0,1.85,-0.16);
+ person.add(longHair);
+}
  // Ноги
  const clothesColors = [
  0x243b65,
