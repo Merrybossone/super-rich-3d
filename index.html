@@ -485,6 +485,37 @@ if(isFemale){
  longHair.position.set(0,1.85,-0.16);
  person.add(longHair);
 }
+// Жіноча сумочка
+if(isFemale){
+
+ const bagColors = [
+  0x8b4513,
+  0x111111,
+  0xc0392b,
+  0x7d3c98,
+  0xd4ac0d
+ ];
+
+ const bagColor = bagColors[
+  Math.floor(Math.random()*bagColors.length)
+ ];
+
+ const bag = new THREE.Mesh(
+  new THREE.BoxGeometry(0.35,0.3,0.15),
+  new THREE.MeshBasicMaterial({color:bagColor})
+ );
+
+ bag.position.set(0.48,1.15,0.2);
+ person.add(bag);
+
+ const strap = new THREE.Mesh(
+  new THREE.BoxGeometry(0.08,0.55,0.08),
+  new THREE.MeshBasicMaterial({color:bagColor})
+ );
+
+ strap.position.set(0.4,1.45,0.18);
+ person.add(strap);
+}
  // Ноги
  const clothesColors = [
  0x243b65,
