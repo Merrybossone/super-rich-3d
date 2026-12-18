@@ -162,7 +162,28 @@ function createCar(x,z,color,speed){
  // Передні фари
  part(car,-0.75,0.72,0.56,0.35,0.22,0.08,0xfff2b0);
  part(car,0.75,0.72,0.56,0.35,0.22,0.08,0xfff2b0);
+ // Світло передніх фар
+ for(const side of [-0.75,0.75]){
 
+  const light = new THREE.SpotLight(
+   0xfff2b0,
+   15,
+   25,
+   Math.PI/7,
+   0.5,
+   1
+  );
+
+  light.position.set(side,0.72,0.65);
+
+  const target = new THREE.Object3D();
+  target.position.set(side,0.4,12);
+
+  car.add(light);
+  car.add(target);
+
+  light.target = target;
+ }
  // Задні ліхтарі
  part(car,-0.75,0.72,-0.56,0.35,0.22,0.08,0xff2222);
  part(car,0.75,0.72,-0.56,0.35,0.22,0.08,0xff2222);
