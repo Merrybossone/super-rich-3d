@@ -446,7 +446,13 @@ function createPedestrian(x,z,color){
  // Ноги
  const left = part(person,-0.15,0.4,0,0.18,0.8,0x243b65);
  const right = part(person,0.15,0.4,0,0.18,0.8,0x243b65);
-
+// Прибираємо мерехтіння тіней пішоходів
+person.traverse(obj=>{
+ if(obj.isMesh){
+  obj.castShadow=false;
+  obj.receiveShadow=false;
+ }
+});
  person.position.set(x,0,z);
  scene.add(person);
 
