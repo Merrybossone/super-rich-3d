@@ -308,6 +308,7 @@ let running = false;
 // Керування автомобілем
 let driving = false;
 let gasPressed = false;
+let brakePressed = false;
 let currentCar = null;
 function animate(){
  requestAnimationFrame(animate);
@@ -430,6 +431,7 @@ document.getElementById('enterCarBtn').addEventListener('click',()=>{
   player.visible = false;
   document.getElementById('exitCarBtn').style.display = 'block';
   document.getElementById('gasBtn').style.display = 'block';
+  document.getElementById('brakeBtn').style.display = 'block';
   document.getElementById('enterCarBtn').style.display = 'none';
  }
 });
@@ -447,6 +449,8 @@ document.getElementById('exitCarBtn').addEventListener('click',()=>{
 
   document.getElementById('exitCarBtn').style.display = 'none';
   document.getElementById('gasBtn').style.display = 'none';
+  document.getElementById('brakeBtn').style.display = 'none';
+brakePressed = false;
 gasPressed = false;
  }
 });
@@ -467,6 +471,24 @@ gasBtn.addEventListener('pointerleave', () => {
 
 gasBtn.addEventListener('pointercancel', () => {
   gasPressed = false;
+});
+const brakeBtn = document.getElementById('brakeBtn');
+
+brakeBtn.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  brakePressed = true;
+});
+
+brakeBtn.addEventListener('pointerup', () => {
+  brakePressed = false;
+});
+
+brakeBtn.addEventListener('pointerleave', () => {
+  brakePressed = false;
+});
+
+brakeBtn.addEventListener('pointercancel', () => {
+  brakePressed = false;
 });
 animate();
 const runBtn = document.getElementById('runBtn');
@@ -557,6 +579,21 @@ z-index:1000;
 display:none;
 ">СІСТИ</button>
 <button id="gasBtn" style="
+  <button id="brakeBtn" style="
+position:fixed;
+right:130px;
+bottom:110px;
+width:90px;
+height:75px;
+border-radius:50%;
+background:#e53935;
+color:white;
+font-size:17px;
+font-weight:bold;
+border:3px solid white;
+z-index:1000;
+display:none;
+">ГАЛЬМО</button>
 position:fixed;
 right:25px;
 bottom:110px;
