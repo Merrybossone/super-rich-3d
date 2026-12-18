@@ -382,6 +382,20 @@ let currentCar = null;
 function animate(){
  requestAnimationFrame(animate);
  const dt=Math.min(clock.getDelta(),0.05);
+// Зміна дня і ночі
+dayTime += dt / dayDuration * Math.PI * 2;
+
+const night = (1 - Math.cos(dayTime)) / 2;
+
+const dayColor = new THREE.Color(0x87ceeb);
+const nightColor = new THREE.Color(0x080d25);
+
+const skyColor = dayColor.clone().lerp(nightColor, night);
+
+scene.background = skyColor;
+scene.fog.color.copy(skyColor);
+
+sun.intensity = 2.2 * (1 - night * 0.85);
 // Рух автомобілів
 cars.forEach(item=>{
  item.car.position.x += item.speed * dt;
