@@ -494,7 +494,6 @@ brakeBtn.addEventListener('pointerleave', () => {
 brakeBtn.addEventListener('pointercancel', () => {
   brakePressed = false;
 });
-animate();
 const runBtn = document.getElementById('runBtn');
 
 runBtn.addEventListener('pointerdown', e => {
@@ -530,7 +529,7 @@ setInterval(()=>{
   document.getElementById('money').textContent='€'+money.toLocaleString('de-DE');
  }
 },1000);
-
+animate();
 addEventListener('resize',()=>{
  camera.aspect=innerWidth/innerHeight;
  camera.updateProjectionMatrix();
