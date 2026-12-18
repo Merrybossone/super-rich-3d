@@ -134,6 +134,49 @@ for(let i=0;i<35;i++){
  const z=(Math.random()-.5)*100;
  if(Math.abs(x)>19 || Math.abs(z)>19)tree(x,z);
 }
+// Вуличні ліхтарі
+const streetLights = [];
+
+function createStreetLight(x,z){
+
+ // Стовп
+ const pole = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.09,0.13,5,10),
+  new THREE.MeshStandardMaterial({color:0x333333})
+ );
+
+ pole.position.set(x,2.5,z);
+ scene.add(pole);
+
+ // Верхня перекладина
+ const arm = box(x+0.6,5,z,1.3,0.12,0.12,0x333333);
+
+ // Лампа
+ const bulb = new THREE.Mesh(
+  new THREE.SphereGeometry(0.22,12,12),
+  new THREE.MeshStandardMaterial({
+   color:0xffe6a0,
+   emissive:0xffcc66,
+   emissiveIntensity:0
+  })
+ );
+
+ bulb.position.set(x+1.1,4.85,z);
+ scene.add(bulb);
+
+ // Світло
+ const light = new THREE.PointLight(0xffd98a,0,14);
+ light.position.set(x+1.1,4.7,z);
+ scene.add(light);
+
+ streetLights.push({light,bulb});
+}
+
+// Розміщення ліхтарів уздовж доріг
+for(let x=-50;x<=50;x+=20){
+ createStreetLight(x,-20);
+ createStreetLight(x,20);
+}
 // Автомобілі
 const cars = [];
 
