@@ -426,6 +426,42 @@ car.add(exhaust);
 createCar(-30,-12,0xff3030,8);
 createCar(10,-12,0x2777ff,6);
 createCar(-15,12,0xffffff,7);
+// Пішоходи міста
+const pedestrians = [];
+
+function createPedestrian(x,z,color){
+ const person = new THREE.Group();
+
+ // Тіло
+ part(person,0,1.3,0,0.6,0.9,0.35,color);
+
+ // Голова
+ const head = new THREE.Mesh(
+  new THREE.SphereGeometry(0.25,12,12),
+  new THREE.MeshStandardMaterial({color:0xe9b58e})
+ );
+ head.position.y=2;
+ person.add(head);
+
+ // Ноги
+ const left = part(person,-0.15,0.4,0,0.18,0.8,0x243b65);
+ const right = part(person,0.15,0.4,0,0.18,0.8,0x243b65);
+
+ person.position.set(x,0,z);
+ scene.add(person);
+
+ pedestrians.push({
+  person,
+  direction:Math.random()*Math.PI*2,
+  speed:1+Math.random(),
+  left,
+  right
+ });
+}
+
+createPedestrian(25,25,0xe53935);
+createPedestrian(30,28,0x2777ff);
+createPedestrian(35,25,0x35ca8a);
 // Персонаж
 const player=new THREE.Group();
 scene.add(player);
