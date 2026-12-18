@@ -437,6 +437,9 @@ scene.background = skyColor;
 scene.fog.color.copy(skyColor);
 
 sun.intensity = 2.2 * (1 - night * 0.85);
+buildingWindows.forEach(win=>{
+ win.material.emissiveIntensity = night * 1.5;
+});
 // Увімкнення вуличних ліхтарів уночі
 streetLights.forEach(({light,bulb})=>{
  light.intensity = night * 3;
