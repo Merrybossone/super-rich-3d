@@ -119,6 +119,9 @@ const sign=box(-5,4.7,0.8,5,0.6,0.2,0x35ca8a);
 // Неонове світло вивіски
 sign.material.emissive = new THREE.Color(0x00ff88);
 sign.material.emissiveIntensity = 0;
+const neonLight = new THREE.PointLight(0x00ff88,0,15);
+neonLight.position.set(-5,5,2);
+scene.add(neonLight);
 // Дерева
 function tree(x,z){
  const trunk=new THREE.Mesh(
