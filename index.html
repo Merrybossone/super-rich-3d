@@ -431,8 +431,6 @@ document.getElementById('enterCarBtn').addEventListener('click',()=>{
   document.getElementById('exitCarBtn').style.display = 'block';
   document.getElementById('gasBtn').style.display = 'block';
   document.getElementById('enterCarBtn').style.display = 'none';
-  document.getElementById('gasBtn').style.display = 'none';
-gasPressed = false;
  }
 });
 
@@ -448,6 +446,8 @@ document.getElementById('exitCarBtn').addEventListener('click',()=>{
   currentCar = null;
 
   document.getElementById('exitCarBtn').style.display = 'none';
+  document.getElementById('gasBtn').style.display = 'none';
+gasPressed = false;
  }
 });
 const gasBtn = document.getElementById('gasBtn');
