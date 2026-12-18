@@ -473,6 +473,37 @@ const hair = new THREE.Mesh(
 
 hair.position.set(0,2.13,-0.03);
 person.add(hair);
+// Кепки для чоловіків
+if(!isFemale && Math.random()<0.7){
+
+ const capColors = [
+  0x222222,
+  0x1e40af,
+  0xc0392b,
+  0x16a085,
+  0xffffff
+ ];
+
+ const capColor = capColors[
+  Math.floor(Math.random()*capColors.length)
+ ];
+
+ const cap = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.25,0.25,0.18,16),
+  new THREE.MeshBasicMaterial({color:capColor})
+ );
+
+ cap.position.set(0,2.23,-0.02);
+ person.add(cap);
+
+ const visor = new THREE.Mesh(
+  new THREE.BoxGeometry(0.4,0.06,0.25),
+  new THREE.MeshBasicMaterial({color:capColor})
+ );
+
+ visor.position.set(0,2.17,0.2);
+ person.add(visor);
+}
 // Довге волосся для жіночих персонажів
 if(isFemale){
  const longHair = new THREE.Mesh(
