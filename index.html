@@ -154,7 +154,7 @@ function createCar(x,z,color,speed){
 
    const wheel = new THREE.Mesh(
     new THREE.CylinderGeometry(0.28,0.28,0.18,24),
-    new THREE.MeshStandardMaterial({color:0x111111, roughness:0.9})
+    new THREE.MeshStandardMaterial({color:0x111111,roughness:0.9})
    );
 
    wheel.rotation.x=Math.PI/2;
@@ -175,6 +175,16 @@ function createCar(x,z,color,speed){
    car.add(rim);
   }
  }
+
+ car.position.set(x,0,z);
+ scene.add(car);
+
+ cars.push({car,speed});
+}
+
+createCar(-30,-12,0xff3030,8);
+createCar(10,-12,0x2777ff,6);
+createCar(-15,12,0xffffff,7);
 // Персонаж
 const player=new THREE.Group();
 scene.add(player);
