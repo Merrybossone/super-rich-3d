@@ -201,6 +201,23 @@ for(let i=0;i<120;i++){
 const z=(Math.random()-.5)*240;
  if(Math.abs(x)>19 && Math.abs(z)>19)tree(x,z);
 }
+// Лавки в парку
+function createBench(x,z){
+
+ // Сидіння
+ box(x,0.65,z,2.2,0.18,0.7,0x8b5a2b);
+
+ // Спинка
+ box(x,1.15,z-0.3,2.2,0.9,0.15,0x8b5a2b);
+
+ // Ніжки
+ box(x-0.8,0.3,z,0.15,0.6,0.15,0x444444);
+ box(x+0.8,0.3,z,0.15,0.6,0.15,0x444444);
+}
+
+createBench(30,35);
+createBench(40,35);
+createBench(50,35);
 // Вуличні ліхтарі
 const streetLights = [];
 
