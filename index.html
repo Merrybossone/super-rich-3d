@@ -485,18 +485,6 @@ function createPedestrian(x,z,color){
   right
  });
 }
-});
- person.position.set(x,0,z);
- scene.add(person);
-
- pedestrians.push({
-  person,
-  direction:Math.random()*Math.PI*2,
-  speed:1+Math.random(),
-  left,
-  right
- });
-}
 
  createPedestrian(25,-20,0xe53935);
  createPedestrian(30,-20,0x2777ff);
