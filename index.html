@@ -434,6 +434,11 @@ scene.background = skyColor;
 scene.fog.color.copy(skyColor);
 
 sun.intensity = 2.2 * (1 - night * 0.85);
+// Увімкнення вуличних ліхтарів уночі
+streetLights.forEach(({light,bulb})=>{
+ light.intensity = night * 3;
+ bulb.material.emissiveIntensity = night * 2;
+});
 // Рух автомобілів
 cars.forEach(item=>{
  item.car.position.x += item.speed * dt;
