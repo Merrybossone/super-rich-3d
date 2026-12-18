@@ -361,7 +361,11 @@ if(moving){
   car.rotation.y -= joyX * turnPower * dt;
 
   // Рух автомобіля
-  const carSpeed = gasPressed ? 24 : 8;
+  let carSpeed = gasPressed ? 24 : 8;
+
+if(brakePressed){
+  carSpeed = 0;
+}
   car.position.x += Math.cos(car.rotation.y) * forward * carSpeed * dt;
   car.position.z -= Math.sin(car.rotation.y) * forward * carSpeed * dt;
 
