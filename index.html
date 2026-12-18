@@ -182,6 +182,40 @@ for(let x of [32,37,42]){
  box(x,0.9,-22,1.2,1.8,1.2,0xffffff);
  box(x,1.5,-21.35,0.7,0.4,0.08,0x222222);
 }
+// Пішохідні переходи
+function createCrosswalkX(x,z){
+
+ for(let i=0;i<7;i++){
+  box(
+   x+i*1.2-3.6,
+   0.07,
+   z,
+   0.65,
+   0.06,
+   11,
+   0xffffff
+  );
+ }
+}
+
+function createCrosswalkZ(x,z){
+
+ for(let i=0;i<7;i++){
+  box(
+   x,
+   0.07,
+   z+i*1.2-3.6,
+   11,
+   0.06,
+   0.65,
+   0xffffff
+  );
+ }
+}
+
+// Біля світлофорів
+createCrosswalkX(20,-12);
+createCrosswalkZ(-12,20);
 // Міський світлофор
 const trafficLights = [];
 function createTrafficLight(x,z){
