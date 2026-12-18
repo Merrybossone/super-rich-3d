@@ -605,6 +605,23 @@ let currentCar = null;
 function animate(){
  requestAnimationFrame(animate);
  const dt=Math.min(clock.getDelta(),0.05);
+// Рух пішоходів
+pedestrians.forEach(p=>{
+ p.person.position.x += Math.sin(p.direction)*p.speed*dt;
+ p.person.position.z += Math.cos(p.direction)*p.speed*dt;
+
+ p.person.rotation.y = p.direction;
+
+ const walk = Math.sin(performance.now()*0.006*p.speed);
+
+ p.left.rotation.x = walk*0.5;
+ p.right.rotation.x = -walk*0.5;
+
+ // Зміна напрямку
+ if(Math.random()<0.01){
+  p.direction += (Math.random()-0.5)*2;
+ }
+});
 // Анімація фонтану
 water.position.y = 0.55 + Math.sin(performance.now()*0.003)*0.04;
 fountainTop.position.y = 2.5 + Math.sin(performance.now()*0.003)*0.12;
