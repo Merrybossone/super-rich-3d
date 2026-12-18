@@ -166,6 +166,23 @@ function createCar(x,z,color,speed){
  // Задні ліхтарі
  part(car,-0.75,0.72,-0.56,0.35,0.22,0.08,0xff2222);
  part(car,0.75,0.72,-0.56,0.35,0.22,0.08,0xff2222);
+ // Вихлопні труби
+ const exhaustMaterial = new THREE.MeshStandardMaterial({
+  color:0x777777,
+  metalness:0.8,
+  roughness:0.3
+ });
+
+ for(const side of [-0.65,0.65]){
+  const exhaust = new THREE.Mesh(
+   new THREE.CylinderGeometry(0.07,0.07,0.3,12),
+   exhaustMaterial
+  );
+
+  exhaust.rotation.x=Math.PI/2;
+  exhaust.position.set(side,0.35,-0.65);
+  car.add(exhaust);
+ }
  // Колеса з дисками
  for(const wx of [-0.7,0.7]){
   for(const wz of [-0.58,0.58]){
