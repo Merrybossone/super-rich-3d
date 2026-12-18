@@ -90,7 +90,7 @@ for(let i=-65;i<70;i+=8){
 
 // Будинки
 const colors=[0xd4c4a4,0x9eb7c5,0xc9a18b,0xb7b5a8,0xe0d5bd];
-
+const buildingWindows = [];
 for(let x=-55;x<=55;x+=17){
  for(let z=-55;z<=55;z+=17){
   if(Math.abs(x)<20 || Math.abs(z)<20)continue;
@@ -99,7 +99,10 @@ for(let x=-55;x<=55;x+=17){
   box(x,h/2,z,9,h,9,color);
   for(let wy=2;wy<h-1;wy+=3){
    for(let wx=-3;wx<=3;wx+=3){
-    box(x+wx,wy,z+4.53,1.1,1.3,0.08,0x75b9d1);
+    const win = box(x+wx,wy,z+4.53,1.1,1.3,0xffd27a);
+win.material.emissive = new THREE.Color(0xffa52a);
+win.material.emissiveIntensity = 0;
+buildingWindows.push(win);
    }
   }
  }
