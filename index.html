@@ -431,26 +431,60 @@ const pedestrians = [];
 function createPedestrian(x,z,color){
  const person = new THREE.Group();
 
+ const material = new THREE.MeshBasicMaterial({color});
+
  // Тіло
- part(person,0,1.3,0,0.6,0.9,0.35,color);
+ const body = new THREE.Mesh(
+  new THREE.BoxGeometry(0.6,0.9,0.35),
+  material
+ );
+ body.position.y=1.3;
+ person.add(body);
 
  // Голова
  const head = new THREE.Mesh(
   new THREE.SphereGeometry(0.25,12,12),
-  new THREE.MeshStandardMaterial({color:0xe9b58e})
+  new THREE.MeshBasicMaterial({color:0xe9b58e})
  );
  head.position.y=2;
  person.add(head);
 
  // Ноги
- const left = part(person,-0.15,0.4,0,0.18,0.8,0x243b65);
- const right = part(person,0.15,0.4,0,0.18,0.8,0x243b65);
-// Прибираємо мерехтіння тіней пішоходів
-person.traverse(obj=>{
- if(obj.isMesh){
-  obj.castShadow=false;
-  obj.receiveShadow=false;
- }
+ const legMaterial = new THREE.MeshBasicMaterial({color:0x243b65});
+
+ const left = new THREE.Group();
+ left.position.set(-0.15,0.8,0);
+ person.add(left);
+
+ const leftLeg = new THREE.Mesh(
+  new THREE.BoxGeometry(0.18,0.8,0.18),
+  legMaterial
+ );
+ leftLeg.position.y=-0.4;
+ left.add(leftLeg);
+
+ const right = new THREE.Group();
+ right.position.set(0.15,0.8,0);
+ person.add(right);
+
+ const rightLeg = new THREE.Mesh(
+  new THREE.BoxGeometry(0.18,0.8,0.18),
+  legMaterial
+ );
+ rightLeg.position.y=-0.4;
+ right.add(rightLeg);
+
+ person.position.set(x,0,z);
+ scene.add(person);
+
+ pedestrians.push({
+  person,
+  direction:Math.random()*2-1,
+  speed:1+Math.random(),
+  left,
+  right
+ });
+}
 });
  person.position.set(x,0,z);
  scene.add(person);
