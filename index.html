@@ -148,28 +148,33 @@ function createCar(x,z,color,speed){
  // Вікна
  part(car,0,1.18,0.46,0.85,0.35,0.04,0x83c9e8);
 
- // Колеса
+ // Колеса з дисками
  for(const wx of [-0.7,0.7]){
   for(const wz of [-0.58,0.58]){
+
    const wheel = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.28,0.28,0.18,16),
-    new THREE.MeshStandardMaterial({color:0x171717})
+    new THREE.CylinderGeometry(0.28,0.28,0.18,24),
+    new THREE.MeshStandardMaterial({color:0x111111, roughness:0.9})
    );
+
    wheel.rotation.x=Math.PI/2;
    wheel.position.set(wx,0.3,wz);
    car.add(wheel);
+
+   const rim = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.15,0.15,0.19,24),
+    new THREE.MeshStandardMaterial({
+     color:0xbfc7ce,
+     metalness:0.8,
+     roughness:0.25
+    })
+   );
+
+   rim.rotation.x=Math.PI/2;
+   rim.position.set(wx,0.3,wz);
+   car.add(rim);
   }
  }
-
- car.position.set(x,0,z);
- scene.add(car);
-
- cars.push({car,speed});
-}
-
-createCar(-30,-12,0xff3030,8);
-createCar(10,-12,0x2777ff,6);
-createCar(-15,12,0xffffff,7);
 // Персонаж
 const player=new THREE.Group();
 scene.add(player);
