@@ -89,12 +89,22 @@ for(let i=-65;i<70;i+=8){
 }
 
 // Будинки
-const colors=[0xd4c4a4,0x9eb7c5,0xc9a18b,0xb7b5a8,0xe0d5bd];
+const colors=[
+ 0xd4c4a4,
+ 0x9eb7c5,
+ 0xc9a18b,
+ 0xb7b5a8,
+ 0xe0d5bd,
+ 0x526779,
+ 0x777d86,
+ 0xbaa58c,
+ 0x35495e
+];
 const buildingWindows = [];
 for(let x=-110;x<=110;x+=17){
  for(let z=-110;z<=110;z+=17){
   if(Math.abs(x)<20 || Math.abs(z)<20)continue;
-  const h=7+Math.random()*13;
+  const h=12+Math.random()*28;
   const color=colors[Math.floor(Math.random()*colors.length)];
   box(x,h/2,z,9,h,9,color);
   for(let wy=2;wy<h-1;wy+=3){
