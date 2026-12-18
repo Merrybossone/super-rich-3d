@@ -113,6 +113,8 @@ const buildingWindows = [];
 for(let x=-110;x<=110;x+=17){
  for(let z=-110;z<=110;z+=17){
   if(Math.abs(x)<20 || Math.abs(z)<20)continue;
+  // Вільна зона парку з фонтаном
+if(Math.abs(x-40)<18 && Math.abs(z-45)<18)continue;
   const h=12+Math.random()*28;
   const color=colors[Math.floor(Math.random()*colors.length)];
   box(x,h/2,z,9,h,9,color);
@@ -544,10 +546,6 @@ let currentCar = null;
 function animate(){
  requestAnimationFrame(animate);
  const dt=Math.min(clock.getDelta(),0.05);
-// Анімація фонтану
-water.position.y = 0.55 + Math.sin(performance.now()*0.003)*0.04;
-fountainTop.position.y = 2.5 + Math.sin(performance.now()*0.003)*0.12;
-fountainTop.rotation.y += dt;
 // Анімація фонтану
 water.position.y = 0.55 + Math.sin(performance.now()*0.003)*0.04;
 fountainTop.position.y = 2.5 + Math.sin(performance.now()*0.003)*0.12;
