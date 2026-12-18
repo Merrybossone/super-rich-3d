@@ -173,7 +173,7 @@ function createStreetLight(x,z){
 }
 
 // Розміщення ліхтарів уздовж доріг
-for(let x=-50;x<=50;x+=20){
+for(let x of [-50,-30,30,50]){
  createStreetLight(x,-20);
  createStreetLight(x,20);
 }
