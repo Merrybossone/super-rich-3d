@@ -116,7 +116,9 @@ box(-5,4.2,-3,8,0.4,7,0x9d573c);
 
 // Вивіска
 const sign=box(-5,4.7,0.8,5,0.6,0.2,0x35ca8a);
-
+// Неонове світло вивіски
+sign.material.emissive = new THREE.Color(0x00ff88);
+sign.material.emissiveIntensity = 0;
 // Дерева
 function tree(x,z){
  const trunk=new THREE.Mesh(
