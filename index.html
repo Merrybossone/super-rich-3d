@@ -35,6 +35,19 @@ body{margin:0;overflow:hidden;background:#87ceeb;font-family:Arial;color:white}
 
 <div id="joy"><div id="knob"></div></div>
 <button id="buy">🏪 КУПИТИ МАГАЗИН €500</button>
+<button id="buyGas" style="
+position:fixed;
+bottom:90px;
+right:18px;
+background:#ff9800;
+color:white;
+border:0;
+border-radius:13px;
+padding:15px;
+font-weight:bold;
+font-size:14px;
+z-index:1000;
+">⛽ КУПИТИ АЗС €1500</button>
 
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
@@ -792,6 +805,7 @@ function stopCamera(e){
 renderer.domElement.addEventListener("pointerup", stopCamera);
 renderer.domElement.addEventListener("pointercancel", stopCamera);
 let money=1000;
+let gasOwned = false;
 let owned=false;
 
 const joy=document.getElementById('joy');
@@ -1130,12 +1144,38 @@ document.getElementById('buy').addEventListener('click',()=>{
  document.getElementById('income').textContent='€2/с';
  msg.textContent='🎉 Вітаємо! Ти власник магазину!';
 });
+document.getElementById('buyGas').addEventListener('click',()=>{
+ const msg=document.getElementById('message');
 
-setInterval(()=>{
- if(owned){
-  money+=2;
-  document.getElementById('money').textContent='€'+money.toLocaleString('de-DE');
+ if(gasOwned){
+  msg.textContent='АЗС уже твоя!';
+  return;
  }
+
+ if(money<1500){
+  msg.textContent='Потрібно €1500 для покупки АЗС!';
+  return;
+ }
+
+ money-=1500;
+ gasOwned=true;
+
+ document.getElementById('money').textContent='€'+money.toLocaleString('de-DE');
+ document.getElementById('income').textContent='€'+(2*(owned?1:0)+5)+'/с';
+
+ msg.textContent='🎉 Вітаємо! Ти власник АЗС!';
+});
+setInterval(()=>{
+ let profit = 0;
+
+ if(owned) profit += 2;
+ if(gasOwned) profit += 5;
+
+ money += profit;
+
+ document.getElementById('money').textContent='€'+money.toLocaleString('de-DE');
+ document.getElementById('income').textContent='€'+profit+'/с';
+
 },1000);
 animate();
 addEventListener('resize',()=>{
