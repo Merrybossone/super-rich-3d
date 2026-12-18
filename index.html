@@ -442,6 +442,8 @@ scene.background = skyColor;
 scene.fog.color.copy(skyColor);
 
 sun.intensity = 2.2 * (1 - night * 0.85);
+sign.material.emissiveIntensity = night * 8;
+neonLight.intensity = night * 5;
 buildingWindows.forEach(win=>{
  win.material.emissiveIntensity = night * 1.5;
 });
