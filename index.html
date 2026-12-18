@@ -132,7 +132,7 @@ function tree(x,z){
 for(let i=0;i<35;i++){
  const x=(Math.random()-.5)*100;
  const z=(Math.random()-.5)*100;
- if(Math.abs(x)>19 || Math.abs(z)>19)tree(x,z);
+ if(Math.abs(x)>19 && Math.abs(z)>19)tree(x,z);
 }
 // Вуличні ліхтарі
 const streetLights = [];
