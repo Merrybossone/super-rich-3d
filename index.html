@@ -58,7 +58,9 @@ const sun=new THREE.DirectionalLight(0xffffff,2.2);
 sun.position.set(-20,35,20);
 sun.castShadow=true;
 scene.add(sun);
-
+// Цикл дня і ночі
+let dayTime = 0;
+const dayDuration = 120; // 2 хвилини
 function box(x,y,z,w,h,d,color){
  const mesh=new THREE.Mesh(
   new THREE.BoxGeometry(w,h,d),
