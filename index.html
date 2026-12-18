@@ -448,7 +448,24 @@ function createPedestrian(x,z,color){
  );
  head.position.y=2;
  person.add(head);
+// Різний колір волосся
+const hairColors = [
+ 0x21180f,
+ 0x4a2c18,
+ 0x8b5a2b,
+ 0xd6b36a,
+ 0x333333
+];
 
+const hair = new THREE.Mesh(
+ new THREE.SphereGeometry(0.26,12,8),
+ new THREE.MeshBasicMaterial({
+  color:hairColors[Math.floor(Math.random()*hairColors.length)]
+ })
+);
+
+hair.position.set(0,2.13,-0.03);
+person.add(hair);
  // Ноги
  const clothesColors = [
  0x243b65,
