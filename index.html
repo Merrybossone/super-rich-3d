@@ -183,6 +183,7 @@ for(let x of [32,37,42]){
  box(x,1.5,-21.35,0.7,0.4,0.08,0x222222);
 }
 // Міський світлофор
+const trafficLights = [];
 function createTrafficLight(x,z){
 
  // Стовп
@@ -214,6 +215,7 @@ function createTrafficLight(x,z){
  );
  green.position.set(x,4.65,z+0.27);
  scene.add(green);
+trafficLights.push({red,yellow,green});
 }
 
 // Розміщення світлофорів
@@ -801,6 +803,23 @@ let brakePressed = false;
 let currentCar = null;
 function animate(){
  requestAnimationFrame(animate);
+// Перемикання світлофорів
+const phase = (performance.now()/1000)%6;
+
+trafficLights.forEach(light=>{
+ light.red.material.color.setHex(
+  phase >= 2.5 && phase < 5 ? 0xff0000 : 0x440000
+ );
+
+ light.yellow.material.color.setHex(
+  phase >= 2 && phase < 2.5 || phase >= 5
+  ? 0xffff00 : 0x444400
+ );
+
+ light.green.material.color.setHex(
+  phase < 2 ? 0x00ff00 : 0x004400
+ );
+});
  const dt=Math.min(clock.getDelta(),0.05);
 // Рух пішоходів уздовж тротуару
 pedestrians.forEach(p=>{
