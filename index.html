@@ -307,6 +307,7 @@ let angle=0;
 let running = false;
 // Керування автомобілем
 let driving = false;
+let gasPressed = false;
 let currentCar = null;
 function animate(){
  requestAnimationFrame(animate);
@@ -359,7 +360,7 @@ if(moving){
   car.rotation.y -= joyX * turnPower * dt;
 
   // Рух автомобіля
-  const carSpeed = 12;
+  const carSpeed = gasPressed ? 24 : 8;
   car.position.x += Math.cos(car.rotation.y) * forward * carSpeed * dt;
   car.position.z -= Math.sin(car.rotation.y) * forward * carSpeed * dt;
 
@@ -428,7 +429,10 @@ document.getElementById('enterCarBtn').addEventListener('click',()=>{
   currentCar.speed = 0;
   player.visible = false;
   document.getElementById('exitCarBtn').style.display = 'block';
+  document.getElementById('gasBtn').style.display = 'block';
   document.getElementById('enterCarBtn').style.display = 'none';
+  document.getElementById('gasBtn').style.display = 'none';
+gasPressed = false;
  }
 });
 
@@ -446,8 +450,24 @@ document.getElementById('exitCarBtn').addEventListener('click',()=>{
   document.getElementById('exitCarBtn').style.display = 'none';
  }
 });
+const gasBtn = document.getElementById('gasBtn');
 
-animate();
+gasBtn.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  gasPressed = true;
+});
+
+gasBtn.addEventListener('pointerup', () => {
+  gasPressed = false;
+});
+
+gasBtn.addEventListener('pointerleave', () => {
+  gasPressed = false;
+});
+
+gasBtn.addEventListener('pointercancel', () => {
+  gasPressed = false;
+});
 animate();
 const runBtn = document.getElementById('runBtn');
 
