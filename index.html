@@ -450,7 +450,19 @@ function createPedestrian(x,z,color){
  person.add(head);
 
  // Ноги
- const legMaterial = new THREE.MeshBasicMaterial({color:0x243b65});
+ const clothesColors = [
+ 0x243b65,
+ 0x222222,
+ 0x8e44ad,
+ 0x16a085,
+ 0xc0392b,
+ 0xd4ac0d,
+ 0xeeeeee
+];
+
+const legMaterial = new THREE.MeshBasicMaterial({
+ color: clothesColors[Math.floor(Math.random()*clothesColors.length)]
+});
 
  const left = new THREE.Group();
  left.position.set(-0.15,0.8,0);
