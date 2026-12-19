@@ -1324,7 +1324,6 @@ let angle=0;
 let running = false;
 // Керування автомобілем
 let driving = false;
-stopEngineSound();
 let gasPressed = false;
 let brakePressed = false;
 let currentCar = null;
@@ -1630,6 +1629,7 @@ document.getElementById('gasBtn').style.visibility = 'visible';
 document.getElementById('exitCarBtn').addEventListener('click',()=>{
  if(driving && currentCar){
   driving = false;
+  stopEngineSound();
   player.visible = true;
 
   player.position.x = currentCar.car.position.x + 2;
