@@ -1202,7 +1202,15 @@ setTimeout(()=>{
 
   // Рух автомобіля
   let carSpeed = gasPressed ? 24 : 8;
+if(gasPressed && fuel > 0){
+ fuel -= 0.8 * dt;
+ fuel = Math.max(0,fuel);
+ updateFuel();
+}
 
+if(fuel <= 0){
+ carSpeed = 0;
+}
 if(brakePressed){
   carSpeed = 0;
 }
