@@ -48,6 +48,19 @@ font-weight:bold;
 font-size:14px;
 z-index:1000;
 ">🚗 КУПИТИ АВТО €3000</button>
+<button id="buySportCar" style="
+position:fixed;
+top:240px;
+right:18px;
+background:#e53935;
+color:white;
+border:0;
+border-radius:13px;
+padding:15px;
+font-weight:bold;
+font-size:14px;
+z-index:1000;
+">🏎️ СПОРТКАР €5000</button>
 <button id="bonusBtn" style="
 position:fixed;
 top:180px;
@@ -1213,6 +1226,31 @@ document.getElementById('buyCar').addEventListener('click',()=>{
  createCar(5,4,0x222222,0);
 
  msg.textContent='🎉 Вітаємо! Ти купив новий автомобіль!';
+});
+let sportCarOwned = false;
+
+document.getElementById('buySportCar').addEventListener('click',()=>{
+ const msg = document.getElementById('message');
+
+ if(sportCarOwned){
+  msg.textContent = 'Спорткар уже твій!';
+  return;
+ }
+
+ if(money < 5000){
+  msg.textContent = 'Потрібно €5000 для покупки спорткара!';
+  return;
+ }
+
+ money -= 5000;
+ sportCarOwned = true;
+
+ document.getElementById('money').textContent =
+  '€'+money.toLocaleString('de-DE');
+
+ createCar(5,4,0xe53935,0);
+
+ msg.textContent = '🏎️ Вітаємо! Ти купив спортивний автомобіль!';
 });
 let bonusAvailable = true;
 
