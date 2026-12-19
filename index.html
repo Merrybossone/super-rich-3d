@@ -1214,6 +1214,26 @@ document.getElementById('buyCar').addEventListener('click',()=>{
 
  msg.textContent='🎉 Вітаємо! Ти купив новий автомобіль!';
 });
+let bonusAvailable = true;
+
+document.getElementById('bonusBtn').addEventListener('click',()=>{
+ if(!bonusAvailable) return;
+
+ money += 500;
+
+ document.getElementById('money').textContent =
+  '€'+money.toLocaleString('de-DE');
+
+ bonusAvailable = false;
+
+ const btn = document.getElementById('bonusBtn');
+ btn.textContent = '⏳ ЧЕКАЙ 60 СЕК';
+
+ setTimeout(()=>{
+  bonusAvailable = true;
+  btn.textContent = '🎁 БОНУС +€500';
+ },60000);
+});
 setInterval(()=>{
  let profit = 0;
 
