@@ -236,30 +236,28 @@ for(let x of [32,37,42]){
 }
 // Пішохідні переходи
 function createCrosswalkX(x,z){
-
  for(let i=0;i<7;i++){
   box(
-   x+i*1.2-3.6,
+   x,
    0.07,
-   z,
-   0.65,
-   0.06,
+   z+i1.2-3.6,
    11,
+   0.06,
+   0.65,
    0xffffff
   );
  }
 }
 
 function createCrosswalkZ(x,z){
-
  for(let i=0;i<7;i++){
   box(
-   x,
+   x+i1.2-3.6,
    0.07,
-   z+i*1.2-3.6,
-   11,
-   0.06,
+   z,
    0.65,
+   0.06,
+   11,
    0xffffff
   );
  }
