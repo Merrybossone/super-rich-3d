@@ -453,15 +453,18 @@ for(let x of [-50,-30,30,50]){
 // Автомобілі
 const cars = [];
 
-function createCar(x,z,color,speed){
+function createCar(x,z,color,speed,sport=false){
 
  const car = new THREE.Group();
 
  // Кузов
+if(sport){
+ part(car,0,0.48,0,2.7,0.45,1.25,color);
+ part(car,0,0.85,0,1.5,0.35,1.05,0x263b50);
+}else{
  part(car,0,0.65,0,2.2,0.65,1.1,color);
-
- // Верхня частина
  part(car,0,1.15,0,1.2,0.55,0.9,0x263b50);
+}
 
  // Вікна
  part(car,0,1.18,0.46,0.85,0.35,0.04,0x83c9e8);
@@ -1248,7 +1251,7 @@ document.getElementById('buySportCar').addEventListener('click',()=>{
  document.getElementById('money').textContent =
   '€'+money.toLocaleString('de-DE');
 
- createCar(5,4,0xe53935,0);
+ createCar(5,4,0xe53935,0,true);
 
  msg.textContent = '🏎️ Вітаємо! Ти купив спортивний автомобіль!';
 });
