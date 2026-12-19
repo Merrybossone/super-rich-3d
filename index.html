@@ -1168,7 +1168,7 @@ document.getElementById('buy').addEventListener('click',()=>{
  money-=500;
  owned=true;
  document.getElementById('money').textContent='€'+money.toLocaleString('de-DE');
- document.getElementById('income').textContent='€2/с';
+ document.getElementById('income').textContent='€25/с';
  msg.textContent='🎉 Вітаємо! Ти власник магазину!';
 });
 document.getElementById('buyGas').addEventListener('click',()=>{
@@ -1188,7 +1188,7 @@ document.getElementById('buyGas').addEventListener('click',()=>{
  gasOwned=true;
 
  document.getElementById('money').textContent='€'+money.toLocaleString('de-DE');
- document.getElementById('income').textContent='€'+(2*(owned?1:0)+5)+'/с';
+ document.getElementById('income').textContent='€'+(25*(owned?1:0)+50)+'/с';
 
  msg.textContent='🎉 Вітаємо! Ти власник АЗС!';
 });
@@ -1237,8 +1237,8 @@ document.getElementById('bonusBtn').addEventListener('click',()=>{
 setInterval(()=>{
  let profit = 0;
 
- if(owned) profit += 10;
- if(gasOwned) profit += 5;
+ if(owned) profit += 25;
+ if(gasOwned) profit += 50;
 
  money += profit;
 
