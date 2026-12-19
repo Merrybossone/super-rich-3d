@@ -76,65 +76,88 @@ SUPER RICH 3D
 
 <script>
 let menuOpen = false;
+let activeSection = null;
 
-document.getElementById('menuToggle').addEventListener('click',()=>{
+const menu = document.getElementById('gameMenu');
+const menuToggle = document.getElementById('menuToggle');
+
+function hideAllShopButtons(){
+ const ids = [
+  'buy',
+  'buyGas',
+  'buyCar',
+  'buySportCar',
+  'bonusBtn',
+  'buyUpgrade'
+ ];
+
+ ids.forEach(id=>{
+  const btn = document.getElementById(id);
+  if(btn) btn.style.display = 'none';
+ });
+}
+
+function showSection(section){
+ hideAllShopButtons();
+
+ if(section === 'business'){
+  document.getElementById('buy').style.display = 'block';
+  document.getElementById('buyGas').style.display = 'block';
+  document.getElementById('bonusBtn').style.display = 'block';
+ }
+
+ if(section === 'cars'){
+  document.getElementById('buyCar').style.display = 'block';
+  document.getElementById('buySportCar').style.display = 'block';
+ }
+
+ if(section === 'upgrades'){
+  document.getElementById('buyUpgrade').style.display = 'block';
+ }
+}
+
+menuToggle.addEventListener('click',()=>{
  menuOpen = !menuOpen;
 
- document.getElementById('gameMenu').style.display =
-  menuOpen ? 'block' : 'none';
+ menu.style.display = menuOpen ? 'block' : 'none';
 
- const keepVisible = [
-  'menuToggle',
-  'runBtn',
-  'enterCarBtn',
-  'exitCarBtn',
-  'gasBtn',
-  'brakeBtn',
-  'businessMenu',
-  'carsMenu',
-  'upgradesMenu',
-  'settingsMenu'
-];
-
- document.querySelectorAll('button').forEach(btn=>{
-  if(keepVisible.includes(btn.id)) return;
-
-  btn.style.display = menuOpen ? 'none' : '';
- });
+ if(menuOpen){
+  hideAllShopButtons();
+ }else{
+  showSection(activeSection);
+ }
 });
-// Розділ бізнесу
+
 document.getElementById('businessMenu').addEventListener('click',()=>{
- document.getElementById('gameMenu').style.display='none';
-
- document.getElementById('buy').style.display='block';
- document.getElementById('buyGas').style.display='block';
-
- document.getElementById('buyCar').style.display='none';
- document.getElementById('buySportCar').style.display='none';
- document.getElementById('bonusBtn').style.display='none';
+ activeSection = 'business';
+ menuOpen = false;
+ menu.style.display = 'none';
+ showSection(activeSection);
 });
 
-// Розділ автомобілів
 document.getElementById('carsMenu').addEventListener('click',()=>{
- document.getElementById('gameMenu').style.display='none';
-
- document.getElementById('buy').style.display='none';
- document.getElementById('buyGas').style.display='none';
-
- document.getElementById('buyCar').style.display='block';
- document.getElementById('buySportCar').style.display='block';
- document.getElementById('bonusBtn').style.display='none';
+ activeSection = 'cars';
+ menuOpen = false;
+ menu.style.display = 'none';
+ showSection(activeSection);
 });
+
 document.getElementById('upgradesMenu').addEventListener('click',()=>{
- document.getElementById('gameMenu').style.display='none';
+ activeSection = 'upgrades';
+ menuOpen = false;
+ menu.style.display = 'none';
+ showSection(activeSection);
+});
 
- document.getElementById('buy').style.display='none';
- document.getElementById('buyGas').style.display='none';
- document.getElementById('buyCar').style.display='none';
- document.getElementById('buySportCar').style.display='none';
- document.getElementById('bonusBtn').style.display='none';
-
- document.getElementById('buyUpgrade').style.display='block';
+document.getElementById('settingsMenu').addEventListener('click',()=>{
+ menuOpen = false;
+ menu.style.display = 'none';
+ document.getElementById('message').textContent =
+  '⚙️ Налаштування скоро з’являться!';
+});
+ 
+document.addEventListener('DOMContentLoaded',()=>{
+ hideAllShopButtons();
 });
 </script>
 <div id="game"></div>
