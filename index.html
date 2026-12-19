@@ -718,6 +718,43 @@ if(sport){
 createCar(-30,-12,0xff3030,8);
 createCar(10,-12,0x2777ff,6);
 createCar(-15,12,0xffffff,7);
+// Автомобілі клієнтів АЗС
+const customerCars = [];
+
+function createCustomerCar(){
+ const car = new THREE.Group();
+
+ const body = new THREE.Mesh(
+  new THREE.BoxGeometry(2.2,0.7,1.1),
+  new THREE.MeshStandardMaterial({
+   color:[0xff3030,0x2777ff,0xffffff,0x222222][
+    Math.floor(Math.random()*4)
+   ]
+  })
+ );
+
+ body.position.y=0.65;
+ car.add(body);
+
+ const roof = new THREE.Mesh(
+  new THREE.BoxGeometry(1.2,0.55,0.9),
+  new THREE.MeshStandardMaterial({color:0x263b50})
+ );
+
+ roof.position.y=1.2;
+ car.add(roof);
+
+ car.position.set(35,0,-12);
+ scene.add(car);
+
+ customerCars.push(car);
+}
+
+setInterval(()=>{
+ if(gasOwned){
+  createCustomerCar();
+ }
+},12000);
 // Пішоходи міста
 const pedestrians = [];
 
@@ -1154,6 +1191,17 @@ cars.forEach(item=>{
   item.car.position.x = -75;
  }
 });
+// Рух автомобілів клієнтів до АЗС
+for(let i=customerCars.length-1;i>=0;i--){
+ const car = customerCars[i];
+
+ if(car.position.z > -18){
+  car.position.z -= 5 * dt;
+ }else{
+  scene.remove(car);
+  customerCars.splice(i,1);
+ }
+}
  const moving=Math.abs(joyX)+Math.abs(joyY)>0.08;
 // Анімація ходьби та бігу
 if(moving){
@@ -1509,7 +1557,18 @@ document.getElementById('bonusBtn').addEventListener('click',()=>{
 });
 setInterval(()=>{
  let profit = 0;
+// Клієнти АЗС
+setInterval(()=>{
+ if(gasOwned){
+  money += 100;
 
+  document.getElementById('money').textContent =
+   '€'+money.toLocaleString('de-DE');
+
+  document.getElementById('message').textContent =
+   '🚗 Клієнт заправився! +€100';
+ }
+},8000);
  if(owned) profit += 25;
  if(gasOwned) profit += 50;
 
