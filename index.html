@@ -458,93 +458,74 @@ function createCar(x,z,color,speed,sport=false){
  const car = new THREE.Group();
 
  // Кузов
-if(sport){
- part(car,0,0.48,0,2.7,0.45,1.25,color);
- part(car,0,0.85,0,1.5,0.35,1.05,0x263b50);
+ if(sport){
+  part(car,0,0.48,0,2.7,0.45,1.25,color);
+  part(car,0,0.85,0,1.5,0.35,1.05,0x263b50);
 
- // Переднє скло
- part(car,0.78,0.98,0,0.08,0.3,0.85,0x83c9e8);
+  // Переднє і заднє скло
+  part(car,0.78,0.98,0,0.08,0.3,0.85,0x83c9e8);
+  part(car,-0.78,0.98,0,0.08,0.3,0.85,0x83c9e8);
+ }else{
+  part(car,0,0.65,0,2.2,0.65,1.1,color);
+  part(car,0,1.15,0,1.2,0.55,0.9,0x263b50);
+ }
 
- // Заднє скло
- part(car,-0.78,0.98,0,0.08,0.3,0.85,0x83c9e8);
-}
-// Спортивний спойлер
-if(sport){
-
- // Дві опори
- part(car,-1.05,1.05,-0.4,0.12,0.45,0.12,0x222222);
- part(car,-1.05,1.05,0.4,0.12,0.45,0.12,0x222222);
-
- // Крило спойлера
- part(car,-1.05,1.3,0,0.25,0.12,1.7,0x111111);
-}
-}else{
- part(car,0,0.65,0,2.2,0.65,1.1,color);
- part(car,0,1.15,0,1.2,0.55,0.9,0x263b50);
-}
+ // Спойлер спорткара
+ if(sport){
+  part(car,-1.05,1.05,-0.4,0.12,0.45,0.12,0x222222);
+  part(car,-1.05,1.05,0.4,0.12,0.45,0.12,0x222222);
+  part(car,-1.05,1.3,0,0.25,0.12,1.7,0x111111);
+ }
 
  // Вікна
  part(car,0,1.18,0.46,0.85,0.35,0.04,0x83c9e8);
- // Бокові вікна
  part(car,-0.61,1.18,0,0.04,0.35,0.65,0x83c9e8);
  part(car,0.61,1.18,0,0.04,0.35,0.65,0x83c9e8);
- // Дзеркала заднього виду — з боків спереду
-part(car,0.78,1.25,-0.65,0.22,0.12,0.18,0x222222);
-part(car,0.78,1.25,0.65,0.22,0.12,0.18,0x222222);
-
-// Скло дзеркал
-part(car,0.78,1.25,-0.75,0.16,0.08,0.04,0x9bd9ed);
-part(car,0.78,1.25,0.75,0.16,0.08,0.04,0x9bd9ed);
- // Заднє скло
  part(car,0,1.18,-0.46,0.85,0.35,0.04,0x83c9e8);
- // Передні фари — спереду автомобіля
-part(car,1.12,0.72,-0.32,0.08,0.22,0.30,0xfff2b0);
-part(car,1.12,0.72,0.32,0.08,0.22,0.30,0xfff2b0);
- // Світло передніх фар
-for(const side of [-0.32,0.32]){
 
- const light = new THREE.SpotLight(
-  0xfff2b0,15,25,Math.PI/7,0.5,1
+ // Дзеркала
+ part(car,0.78,1.25,-0.65,0.22,0.12,0.18,0x222222);
+ part(car,0.78,1.25,0.65,0.22,0.12,0.18,0x222222);
+ part(car,0.78,1.25,-0.75,0.16,0.08,0.04,0x9bd9ed);
+ part(car,0.78,1.25,0.75,0.16,0.08,0.04,0x9bd9ed);
+
+ // Передні фари
+ part(car,1.12,0.72,-0.32,0.08,0.22,0.30,0xfff2b0);
+ part(car,1.12,0.72,0.32,0.08,0.22,0.30,0xfff2b0);
+
+ // Задні ліхтарі
+ part(car,-1.12,0.72,-0.32,0.08,0.22,0.30,0xff2222);
+ part(car,-1.12,0.72,0.32,0.08,0.22,0.30,0xff2222);
+
+ // Вихлопна труба
+ const exhaust = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.06,0.06,0.25,16),
+  new THREE.MeshStandardMaterial({
+   color:0x777777,
+   metalness:0.8,
+   roughness:0.3
+  })
  );
 
- light.position.set(1.15,0.72,side);
+ exhaust.rotation.x=Math.PI/2;
+ exhaust.position.set(0,0.3,-0.65);
+ car.add(exhaust);
 
- const target = new THREE.Object3D();
- target.position.set(12,0.4,side);
-
- car.add(light);
- car.add(target);
-
- light.target = target;
-}
- // Задні ліхтарі
-part(car,-1.12,0.72,-0.32,0.08,0.22,0.30,0xff2222);
-part(car,-1.12,0.72,0.32,0.08,0.22,0.30,0xff2222);
-  // Одна вихлопна труба ззаду
-const exhaust = new THREE.Mesh(
- new THREE.CylinderGeometry(0.06,0.06,0.25,16),
- new THREE.MeshStandardMaterial({
-  color:0x777777,
-  metalness:0.8,
-  roughness:0.3
- })
-);
-
-exhaust.rotation.x=Math.PI/2;
-exhaust.position.set(0,0.3,-0.65);
-car.add(exhaust);
- // Колеса з дисками
+ // Колеса та диски
  for(const wx of [-0.7,0.7]){
   for(const wz of [-0.58,0.58]){
 
    const wheel = new THREE.Mesh(
     new THREE.CylinderGeometry(
- sport ? 0.38 : 0.28,
- sport ? 0.38 : 0.28,
- 0.18,
- 24
-)
-    new THREE.MeshStandardMaterial({color:0x111111,roughness:0.9})
+     sport ? 0.38 : 0.28,
+     sport ? 0.38 : 0.28,
+     0.18,
+     24
+    ),
+    new THREE.MeshStandardMaterial({
+     color:0x111111,
+     roughness:0.9
+    })
    );
 
    wheel.rotation.x=Math.PI/2;
@@ -553,15 +534,15 @@ car.add(exhaust);
 
    const rim = new THREE.Mesh(
     new THREE.CylinderGeometry(
- sport ? 0.21 : 0.15,
- sport ? 0.21 : 0.15,
- 0.19,
- 24
-)
+     sport ? 0.21 : 0.15,
+     sport ? 0.21 : 0.15,
+     0.19,
+     24
+    ),
     new THREE.MeshStandardMaterial({
      color:sport ? 0xffc107 : 0xbfc7ce,
-metalness:0.9,
-roughness:0.2
+     metalness:0.9,
+     roughness:0.2
     })
    );
 
@@ -576,7 +557,6 @@ roughness:0.2
 
  cars.push({car,speed});
 }
-
 createCar(-30,-12,0xff3030,8);
 createCar(10,-12,0x2777ff,6);
 createCar(-15,12,0xffffff,7);
