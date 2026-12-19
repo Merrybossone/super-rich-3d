@@ -152,8 +152,37 @@ document.getElementById('upgradesMenu').addEventListener('click',()=>{
 document.getElementById('settingsMenu').addEventListener('click',()=>{
  menuOpen = false;
  menu.style.display = 'none';
- document.getElementById('message').textContent =
-  '⚙️ Налаштування скоро з’являться!';
+
+ let soundBtn = document.getElementById('soundToggle');
+
+ if(!soundBtn){
+  soundBtn = document.createElement('button');
+  soundBtn.id = 'soundToggle';
+  soundBtn.style.cssText = `
+   position:fixed;
+   top:130px;
+   left:20px;
+   z-index:2000;
+   padding:15px;
+   background:#243b55;
+   color:white;
+   border:2px solid #d5ad45;
+   border-radius:12px;
+   font-size:16px;
+  `;
+  document.body.appendChild(soundBtn);
+ }
+
+ soundBtn.textContent = '🔊 ЗВУК: УВІМКНЕНО';
+
+ soundBtn.onclick = ()=>{
+  const isOn = soundBtn.dataset.on !== 'true';
+  soundBtn.dataset.on = isOn;
+
+  soundBtn.textContent = isOn
+   ? '🔊 ЗВУК: УВІМКНЕНО'
+   : '🔇 ЗВУК: ВИМКНЕНО';
+ };
 });
  
 document.addEventListener('DOMContentLoaded',()=>{
