@@ -1716,7 +1716,7 @@ setInterval(()=>{
 
  if(owned) profit += 25;
  if(gasOwned) profit += 50;
-
+profit += upgradeLevel * 10;
  money += profit;
 
  document.getElementById('money').textContent =
