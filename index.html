@@ -1213,6 +1213,16 @@ if(brakePressed){
   player.rotation.y = Math.atan2(moveX, moveZ);
  }
 }
+// Поворот керма спорткара
+if(driving && currentCar && currentCar.car.userData.steering){
+ const steering = currentCar.car.userData.steering;
+
+ steering.rotation.x = THREE.MathUtils.lerp(
+  steering.rotation.x,
+  joyX * 0.6,
+  0.15
+ );
+}
 // Перевірка близькості до автомобіля
 const enterBtn = document.getElementById('enterCarBtn');
 
