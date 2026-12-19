@@ -592,6 +592,16 @@ if(sport){
    rim.rotation.x=Math.PI/2;
    rim.position.set(wx,0.3,wz);
    car.add(rim);
+  // Червоні спортивні гальма
+if(sport){
+ const brake = new THREE.Mesh(
+  new THREE.BoxGeometry(0.12,0.28,0.12),
+  new THREE.MeshStandardMaterial({color:0xe53935})
+ );
+
+ brake.position.set(wx,0.3,wz+0.12);
+ car.add(brake);
+}
   }
  }
 
