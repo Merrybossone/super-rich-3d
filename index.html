@@ -461,9 +461,6 @@ function createCar(x,z,color,speed,sport=false){
 if(sport){
  part(car,0,0.48,0,2.7,0.45,1.25,color);
  part(car,0,0.85,0,1.5,0.35,1.05,0x263b50);
-// Дах спорткара
-if(sport){
- part(car,0,1.08,0,1.35,0.12,0.95,0xe53935);
 
  // Переднє скло
  part(car,0.78,0.98,0,0.08,0.3,0.85,0x83c9e8);
@@ -541,7 +538,12 @@ car.add(exhaust);
   for(const wz of [-0.58,0.58]){
 
    const wheel = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.28,0.28,0.18,24),
+    new THREE.CylinderGeometry(
+ sport ? 0.38 : 0.28,
+ sport ? 0.38 : 0.28,
+ 0.18,
+ 24
+)
     new THREE.MeshStandardMaterial({color:0x111111,roughness:0.9})
    );
 
@@ -550,7 +552,12 @@ car.add(exhaust);
    car.add(wheel);
 
    const rim = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.15,0.15,0.19,24),
+    new THREE.CylinderGeometry(
+ sport ? 0.21 : 0.15,
+ sport ? 0.21 : 0.15,
+ 0.19,
+ 24
+)
     new THREE.MeshStandardMaterial({
      color:0xbfc7ce,
      metalness:0.8,
