@@ -1180,7 +1180,13 @@ if(moving){
   forward * Math.cos(cameraAngle);
 
  if(driving && currentCar){
+const exitingCar = currentCar.car;
 
+animateSportDoors(exitingCar, true);
+
+setTimeout(()=>{
+ animateSportDoors(exitingCar, false);
+},700);
   const car = currentCar.car;
   const forward = -joyY;
 
