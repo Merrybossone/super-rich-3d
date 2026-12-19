@@ -1726,6 +1726,27 @@ setInterval(()=>{
   '€'+profit+'/с';
 
 },1000);
+document.getElementById('buyUpgrade').addEventListener('click',()=>{
+ const msg = document.getElementById('message');
+
+ if(upgradeLevel >= 5){
+  msg.textContent = '💎 Усі покращення вже придбані!';
+  return;
+ }
+
+ if(money < 1000){
+  msg.textContent = 'Потрібно €1000 для покращення!';
+  return;
+ }
+
+ money -= 1000;
+ upgradeLevel++;
+
+ document.getElementById('money').textContent =
+  '€'+money.toLocaleString('de-DE');
+
+ msg.textContent = '💎 Бізнес покращено! Рівень '+upgradeLevel;
+});
 animate();
 addEventListener('resize',()=>{
  camera.aspect=innerWidth/innerHeight;
