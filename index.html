@@ -610,6 +610,30 @@ if(sport){
    rim.rotation.x=Math.PI/2;
    rim.position.set(wx,0.3,wz);
    car.add(rim);
+  // Золотисті спиці спортивних дисків
+if(sport){
+ for(let i=0;i<5;i++){
+  const angle=i*Math.PI*2/5;
+
+  const spoke=new THREE.Mesh(
+   new THREE.BoxGeometry(0.28,0.055,0.035),
+   new THREE.MeshStandardMaterial({
+    color:0xffc107,
+    metalness:0.9,
+    roughness:0.2
+   })
+  );
+
+  spoke.position.set(
+   wx+Math.cos(angle)*0.13,
+   0.3+Math.sin(angle)*0.13,
+   wz+Math.sign(wz)*0.11
+  );
+
+  spoke.rotation.z=angle;
+  car.add(spoke);
+ }
+}
   // Червоні спортивні гальма
 if(sport){
  const brake = new THREE.Mesh(
