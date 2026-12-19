@@ -1759,6 +1759,16 @@ document.getElementById('buyUpgrade').addEventListener('click',()=>{
 
  msg.textContent = '💎 Бізнес покращено! Рівень '+upgradeLevel;
 });
+setInterval(()=>{
+ localStorage.setItem('superRichSave',JSON.stringify({
+  money: money,
+  fuel: fuel,
+  gasOwned: gasOwned,
+  carOwned: carOwned,
+  owned: owned,
+  upgradeLevel: upgradeLevel
+ }));
+},5000);
 animate();
 addEventListener('resize',()=>{
  camera.aspect=innerWidth/innerHeight;
