@@ -1278,6 +1278,12 @@ function animateSportDoors(car, open){
 }
 // Посадка в автомобіль
 document.getElementById('enterCarBtn').addEventListener('click',()=>{
+  const enteringCar = currentCar.car;
+animateSportDoors(enteringCar, true);
+
+setTimeout(()=>{
+ animateSportDoors(enteringCar, false);
+},700);
  if(currentCar && !driving){
   driving = true;
   currentCar.speed = 0;
