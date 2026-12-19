@@ -178,7 +178,7 @@ document.getElementById('settingsMenu').addEventListener('click',()=>{
  soundBtn.onclick = ()=>{
   const isOn = soundBtn.dataset.on !== 'true';
   soundBtn.dataset.on = isOn;
-
+window.soundEnabled = isOn;
   soundBtn.textContent = isOn
    ? '🔊 ЗВУК: УВІМКНЕНО'
    : '🔇 ЗВУК: ВИМКНЕНО';
