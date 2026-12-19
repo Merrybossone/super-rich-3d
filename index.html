@@ -35,6 +35,25 @@ font-weight:bold;
 ">
 ☰ МЕНЮ
 </button>
+<script>
+document.getElementById('menuToggle').addEventListener('click',()=>{
+ const hiddenIds = [
+  'menuToggle',
+  'runBtn',
+  'enterCarBtn',
+  'exitCarBtn',
+  'gasBtn',
+  'brakeBtn'
+ ];
+
+ document.querySelectorAll('button').forEach(btn=>{
+  if(hiddenIds.includes(btn.id)) return;
+
+  btn.style.display =
+   btn.style.display === 'none' ? '' : 'none';
+ });
+});
+</script>
 <div id="game"></div>
 
 <div id="ui">
