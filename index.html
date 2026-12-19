@@ -1191,15 +1191,26 @@ cars.forEach(item=>{
   item.car.position.x = -75;
  }
 });
-// Рух автомобілів клієнтів до АЗС
+// Рух автомобілів клієнтів до АЗС і назад
 for(let i=customerCars.length-1;i>=0;i--){
  const car = customerCars[i];
 
- if(car.position.z > -18){
+ if(!car.userData.stopped){
   car.position.z -= 5 * dt;
+
+  if(car.position.z <= -20){
+   car.userData.stopped = true;
+   car.userData.stopTime = performance.now();
+  }
  }else{
-  scene.remove(car);
-  customerCars.splice(i,1);
+  if(performance.now() - car.userData.stopTime > 4000){
+   car.position.z += 5 * dt;
+
+   if(car.position.z >= -12){
+    scene.remove(car);
+    customerCars.splice(i,1);
+   }
+  }
  }
 }
  const moving=Math.abs(joyX)+Math.abs(joyY)>0.08;
