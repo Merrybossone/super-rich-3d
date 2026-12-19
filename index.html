@@ -71,8 +71,15 @@ SUPER RICH 3D
 </div>
 </div>
 <script>
+let menuOpen = false;
+
 document.getElementById('menuToggle').addEventListener('click',()=>{
- const hiddenIds = [
+ menuOpen = !menuOpen;
+
+ document.getElementById('gameMenu').style.display =
+  menuOpen ? 'block' : 'none';
+
+ const keepVisible = [
   'menuToggle',
   'runBtn',
   'enterCarBtn',
@@ -82,10 +89,9 @@ document.getElementById('menuToggle').addEventListener('click',()=>{
  ];
 
  document.querySelectorAll('button').forEach(btn=>{
-  if(hiddenIds.includes(btn.id)) return;
+  if(keepVisible.includes(btn.id)) return;
 
-  btn.style.display =
-   btn.style.display === 'none' ? '' : 'none';
+  btn.style.display = menuOpen ? 'none' : '';
  });
 });
 </script>
