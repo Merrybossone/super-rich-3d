@@ -1189,6 +1189,18 @@ let gasOwned = false;
 let carOwned = false;
 let owned=false;
 let upgradeLevel = 0;
+const savedGame = JSON.parse(
+ localStorage.getItem('superRichSave') || 'null'
+);
+
+if(savedGame){
+ money = savedGame.money ?? money;
+ fuel = savedGame.fuel ?? fuel;
+ gasOwned = savedGame.gasOwned ?? gasOwned;
+ carOwned = savedGame.carOwned ?? carOwned;
+ owned = savedGame.owned ?? owned;
+ upgradeLevel = savedGame.upgradeLevel ?? upgradeLevel;
+}
 const joy=document.getElementById('joy');
 const knob=document.getElementById('knob');
 
