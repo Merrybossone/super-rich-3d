@@ -1233,6 +1233,39 @@ renderer.domElement.addEventListener("pointerup", stopCamera);
 renderer.domElement.addEventListener("pointercancel", stopCamera);
 let money=1000;
 let fuel = 100;
+// Звук двигуна спортивного автомобіля
+let engineAudio = null;
+let engineOscillator = null;
+let engineGain = null;
+
+function startEngineSound(){
+ if(!window.soundEnabled) return;
+ if(engineAudio) return;
+
+ engineAudio = new AudioContext();
+
+ engineOscillator = engineAudio.createOscillator();
+ engineGain = engineAudio.createGain();
+
+ engineOscillator.type = 'sawtooth';
+ engineOscillator.frequency.value = 65;
+
+ engineGain.gain.value = 0.025;
+
+ engineOscillator.connect(engineGain);
+ engineGain.connect(engineAudio.destination);
+
+ engineOscillator.start();
+}
+
+function stopEngineSound(){
+ if(engineOscillator){
+  engineOscillator.stop();
+  engineOscillator = null;
+  engineAudio = null;
+  engineGain = null;
+ }
+}
 function updateFuel(){
  document.getElementById('fuel').textContent =
   Math.max(0,Math.floor(fuel))+'%';
