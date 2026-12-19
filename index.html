@@ -1671,9 +1671,7 @@ document.getElementById('bonusBtn').addEventListener('click',()=>{
   btn.textContent = '🎁 БОНУС +€500';
  },60000);
 });
-setInterval(()=>{
- let profit = 0;
-// Клієнти АЗС
+// Клієнти АЗС — €100 кожні 8 секунд
 setInterval(()=>{
  if(gasOwned){
   money += 100;
@@ -1685,13 +1683,21 @@ setInterval(()=>{
    '🚗 Клієнт заправився! +€100';
  }
 },8000);
+
+// Пасивний дохід бізнесу
+setInterval(()=>{
+ let profit = 0;
+
  if(owned) profit += 25;
  if(gasOwned) profit += 50;
 
  money += profit;
 
- document.getElementById('money').textContent='€'+money.toLocaleString('de-DE');
- document.getElementById('income').textContent='€'+profit+'/с';
+ document.getElementById('money').textContent =
+  '€'+money.toLocaleString('de-DE');
+
+ document.getElementById('income').textContent =
+  '€'+profit+'/с';
 
 },1000);
 animate();
