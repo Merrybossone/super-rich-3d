@@ -477,6 +477,23 @@ if(sport){
  part(car,1.22,0.48,-0.48,0.12,0.2,0.18,0x222222);
  part(car,1.22,0.48,0.48,0.12,0.2,0.18,0x222222);
 }
+// Неонове підсвічування днища
+if(sport){
+ const neon = new THREE.PointLight(0x00aaff,3,7);
+ neon.position.set(0,0.15,0);
+ car.add(neon);
+
+ const glow = new THREE.Mesh(
+  new THREE.BoxGeometry(2.2,0.04,1.3),
+  new THREE.MeshBasicMaterial({
+   color:0x0088ff,
+   transparent:true,
+   opacity:0.35
+  })
+ );
+ glow.position.set(0,0.12,0);
+ car.add(glow);
+}
  // Спойлер спорткара
  if(sport){
   part(car,-1.05,1.05,-0.4,0.12,0.45,0.12,0x222222);
