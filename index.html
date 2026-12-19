@@ -1012,6 +1012,11 @@ function stopCamera(e){
 renderer.domElement.addEventListener("pointerup", stopCamera);
 renderer.domElement.addEventListener("pointercancel", stopCamera);
 let money=1000;
+let fuel = 100;
+function updateFuel(){
+ document.getElementById('fuel').textContent =
+  Math.max(0,Math.floor(fuel))+'%';
+}
 let gasOwned = false;
 let carOwned = false;
 let owned=false;
