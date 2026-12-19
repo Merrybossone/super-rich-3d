@@ -1235,6 +1235,17 @@ if(driving && currentCar && currentCar.car.userData.steering){
   0.15
  );
 }
+// Заправка біля АЗС
+if(driving && currentCar){
+ const distanceToGas = currentCar.car.position.distanceTo(
+  new THREE.Vector3(35,0,-30)
+ );
+
+ if(distanceToGas < 12 && fuel < 100){
+  fuel = Math.min(100,fuel + 20 * dt);
+  updateFuel();
+ }
+}
 // Перевірка близькості до автомобіля
 const enterBtn = document.getElementById('enterCarBtn');
 
