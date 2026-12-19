@@ -1614,6 +1614,7 @@ setTimeout(()=>{
 },700);
  if(currentCar && !driving){
   driving = true;
+  startEngineSound();
   currentCar.speed = 0;
   player.visible = false;
   document.getElementById('exitCarBtn').style.display = 'block';
