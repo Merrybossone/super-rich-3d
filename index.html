@@ -1233,38 +1233,23 @@ renderer.domElement.addEventListener("pointerup", stopCamera);
 renderer.domElement.addEventListener("pointercancel", stopCamera);
 let money=1000;
 let fuel = 100;
-// Звук двигуна спортивного автомобіля
-let engineAudio = null;
-let engineOscillator = null;
-let engineGain = null;
+// Реальний звук Lamborghini
+const engineSound = new Audio('./Музика.mp3');
+engineSound.volume = 0.7;
+engineSound.loop = false;
 
 function startEngineSound(){
  if(!window.soundEnabled) return;
- if(engineAudio) return;
 
- engineAudio = new AudioContext();
-
- engineOscillator = engineAudio.createOscillator();
- engineGain = engineAudio.createGain();
-
- engineOscillator.type = 'sawtooth';
- engineOscillator.frequency.value = 65;
-
- engineGain.gain.value = 0.025;
-
- engineOscillator.connect(engineGain);
- engineGain.connect(engineAudio.destination);
-
- engineOscillator.start();
+ engineSound.currentTime = 0;
+ engineSound.play().catch(error=>{
+  console.log('Не вдалося відтворити звук:', error);
+ });
 }
 
 function stopEngineSound(){
- if(engineOscillator){
-  engineOscillator.stop();
-  engineOscillator = null;
-  engineAudio = null;
-  engineGain = null;
- }
+ engineSound.pause();
+ engineSound.currentTime = 0;
 }
 function updateFuel(){
  document.getElementById('fuel').textContent =
