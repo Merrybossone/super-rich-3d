@@ -283,7 +283,7 @@ const camera = new THREE.PerspectiveCamera(65,innerWidth/innerHeight,0.1,200);
 
 const renderer = new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+renderer.setPixelRatio(1.0);
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 document.getElementById('game').appendChild(renderer.domElement);
@@ -1458,13 +1458,6 @@ if(moving){
   forward * Math.cos(cameraAngle);
 
  if(driving && currentCar){
-const exitingCar = currentCar.car;
-
-animateSportDoors(exitingCar, true);
-
-setTimeout(()=>{
- animateSportDoors(exitingCar, false);
-},700);
   const car = currentCar.car;
   const forward = -joyY;
 
