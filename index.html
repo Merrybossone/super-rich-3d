@@ -172,8 +172,17 @@ document.getElementById('carsMenu').addEventListener('click',()=>{
  document.getElementById('garageCars').innerHTML = `
   <h3>🚗 ЗВИЧАЙНИЙ АВТОМОБІЛЬ</h3>
   <p>Ціна: €3000</p>
+  <button onclick="document.getElementById('buyCar').click()">
+   КУПИТИ АВТОМОБІЛЬ
+  </button>
+
+  <hr>
+
   <h3>🏎️ СПОРТИВНИЙ АВТОМОБІЛЬ</h3>
   <p>Ціна: €5000</p>
+  <button onclick="document.getElementById('buySportCar').click()">
+   КУПИТИ СПОРТКАР
+  </button>
  `;
 });
 document.getElementById('closeGarage').addEventListener('click',()=>{
