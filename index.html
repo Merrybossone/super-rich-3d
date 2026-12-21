@@ -73,7 +73,34 @@ SUPER RICH 3D
 
 </div>
 </div>
-
+<div id="garagePanel" style="
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:90%;
+max-width:380px;
+padding:20px;
+background:#101d30;
+border:3px solid #d5ad45;
+border-radius:18px;
+color:white;
+z-index:3000;
+text-align:center;
+">
+<h2 style="color:#e6bd52;">🚗 МІЙ ГАРАЖ</h2>
+<p>Твої автомобілі</p>
+<div id="garageCars"></div>
+<button id="closeGarage" style="
+padding:12px 25px;
+background:#e53935;
+color:white;
+border:0;
+border-radius:10px;
+font-weight:bold;
+">ЗАКРИТИ</button>
+</div>
 <script>
 let menuOpen = false;
 let activeSection = null;
@@ -136,12 +163,24 @@ document.getElementById('businessMenu').addEventListener('click',()=>{
 });
 
 document.getElementById('carsMenu').addEventListener('click',()=>{
- activeSection = 'cars';
  menuOpen = false;
  menu.style.display = 'none';
- showSection(activeSection);
-});
+ hideAllShopButtons();
 
+ document.getElementById('garagePanel').style.display = 'block';
+
+ document.getElementById('garageCars').innerHTML = `
+  <h3>🚗 ЗВИЧАЙНИЙ АВТОМОБІЛЬ</h3>
+  <p>Ціна: €3000</p>
+  <h3>🏎️ СПОРТИВНИЙ АВТОМОБІЛЬ</h3>
+  <p>Ціна: €5000</p>
+ `;
+});
+document.getElementById('closeGarage').addEventListener('click',()=>{
+ document.getElementById('garagePanel').style.display = 'none';
+ menuOpen = true;
+ menu.style.display = 'block';
+});
 document.getElementById('upgradesMenu').addEventListener('click',()=>{
  activeSection = 'upgrades';
  menuOpen = false;
