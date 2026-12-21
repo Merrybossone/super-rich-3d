@@ -169,21 +169,7 @@ document.getElementById('carsMenu').addEventListener('click',()=>{
 
  document.getElementById('garagePanel').style.display = 'block';
 
- document.getElementById('garageCars').innerHTML = `
-  <h3>🚗 ЗВИЧАЙНИЙ АВТОМОБІЛЬ</h3>
-  <p>Ціна: €3000</p>
-  <button onclick="document.getElementById('buyCar').click()">
-   КУПИТИ АВТОМОБІЛЬ
-  </button>
-
-  <hr>
-
-  <h3>🏎️ СПОРТИВНИЙ АВТОМОБІЛЬ</h3>
-  <p>Ціна: €5000</p>
-  <button onclick="document.getElementById('buySportCar').click()">
-   КУПИТИ СПОРТКАР
-  </button>
- `;
+ if(window.updateGarage) window.updateGarage();
 });
 document.getElementById('closeGarage').addEventListener('click',()=>{
  document.getElementById('garagePanel').style.display = 'none';
@@ -1770,7 +1756,7 @@ document.getElementById('buyCar').addEventListener('click',()=>{
 
  money-=3000;
  carOwned=true;
-
+if(window.updateGarage) window.updateGarage();
  document.getElementById('money').textContent='€'+money.toLocaleString('de-DE');
 
  createCar(5,4,0x222222,0);
@@ -1778,7 +1764,32 @@ document.getElementById('buyCar').addEventListener('click',()=>{
  msg.textContent='🎉 Вітаємо! Ти купив новий автомобіль!';
 });
 let sportCarOwned = false;
+window.updateGarage = function(){
 
+ const garageCars = document.getElementById('garageCars');
+
+ garageCars.innerHTML = `
+  <h3>🚗 ЗВИЧАЙНИЙ АВТОМОБІЛЬ</h3>
+  <p>${carOwned ? '✅ КУПЛЕНИЙ' : '🔒 НЕ КУПЛЕНИЙ'}</p>
+  <p>Ціна: €3000</p>
+
+  <button onclick="document.getElementById('buyCar').click()"
+  ${carOwned ? 'disabled' : ''}>
+  ${carOwned ? 'КУПЛЕНО' : 'КУПИТИ АВТОМОБІЛЬ'}
+  </button>
+
+  <hr>
+
+  <h3>🏎️ СПОРТИВНИЙ АВТОМОБІЛЬ</h3>
+  <p>${sportCarOwned ? '✅ КУПЛЕНИЙ' : '🔒 НЕ КУПЛЕНИЙ'}</p>
+  <p>Ціна: €5000</p>
+
+  <button onclick="document.getElementById('buySportCar').click()"
+  ${sportCarOwned ? 'disabled' : ''}>
+  ${sportCarOwned ? 'КУПЛЕНО' : 'КУПИТИ СПОРТКАР'}
+  </button>
+ `;
+};
 document.getElementById('buySportCar').addEventListener('click',()=>{
  const msg = document.getElementById('message');
 
@@ -1794,7 +1805,7 @@ document.getElementById('buySportCar').addEventListener('click',()=>{
 
  money -= 5000;
  sportCarOwned = true;
-
+if(window.updateGarage) window.updateGarage();
  document.getElementById('money').textContent =
   '€'+money.toLocaleString('de-DE');
 
